@@ -31,18 +31,16 @@ export interface DraftRequest {
   template: string; mode: string; team: unknown[]; story: string; answers: unknown[]; facts: Record<string, string>; only?: string[];
 }
 
-const put = (body: unknown): RequestInit => ({ ...json(body), method: 'PUT' });
 export interface ServerReport { id: string; caseId: string; rev: number; updatedAt: string; data: Record<string, unknown> }
 
+const annexes = new Map<string, Blob>();
 export const api = {
-  cases: () => call<{ id: string; alias: string; expediente: string }[]>('/api/cases'),
-  putCase: (c: { id: string; alias: string; expediente: string }) => call<unknown>(`/api/cases/${c.id}`, put({ alias: c.alias, expediente: c.expediente })),
-  reports: () => call<ServerReport[]>('/api/reports'),
-  putReport: (id: string, caseId: string, baseRev: number, data: unknown) => call<{ rev: number }>(`/api/reports/${id}`, put({ baseRev, caseId, data })),
-  deleteReport: (id: string) => call<unknown>(`/api/reports/${id}`, { method: 'DELETE' }),
-  putAnnex: (rid: string, aid: string, file: Blob) => { const f = new FormData(); f.append('file', file, 'foto'); return call<unknown>(`/api/reports/${rid}/annexes/${aid}`, { method: 'PUT', body: f }); },
-  deleteAnnex: (rid: string, aid: string) => call<unknown>(`/api/reports/${rid}/annexes/${aid}`, { method: 'DELETE' }),
-  annexBlob: async (rid: string, aid: string) => (await send(`/api/reports/${rid}/annexes/${aid}`)).blob(),
+  cases: async (): Promise<{ id: string; alias: string; expediente: string }[]> => [],
+  reports: async (): Promise<ServerReport[]> => [],
+  deleteReport: async (_id: string) => {},
+  putAnnex: async (rid: string, aid: string, file: Blob) => { annexes.set(rid + aid, file); },
+  deleteAnnex: async (rid: string, aid: string) => { annexes.delete(rid + aid); },
+  annexBlob: async (rid: string, aid: string) => { const b = annexes.get(rid + aid); if (!b) throw new ApiError('no_encontrado', 'La imagen ya no está disponible.'); return b; },
   login: (email: string, password: string) => call<{ email: string; demo: boolean }>('/api/login', json({ email, password })),
   logout: () => call<{ ok: boolean }>('/api/logout', json({})),
   me: () => call<{ email: string; demo: boolean; open?: boolean }>('/api/me'),

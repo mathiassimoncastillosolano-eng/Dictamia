@@ -96,3 +96,37 @@ input[type=checkbox],input[type=radio]{accent-color:#e3cf9f;width:20px;height:20
 label:has(>input[type=checkbox]){display:flex;gap:10px;align-items:center}
 .drop table{width:100%}.drop th{font-size:14px;color:#e3cf9f}
 select.field{appearance:auto}
+
+/* Controles premium */
+.ui{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left}
+.ui-label{font-weight:700;color:#e8d9b5}
+.field,.drop textarea,.ui-trigger,.ui-step{min-height:56px;border-radius:16px;border:1px solid #e3cf9f55;background:linear-gradient(160deg,#102a4ccc,#061327ee);box-shadow:inset 0 1px 0 #ffffff14,0 8px 22px #0004;transition:border-color .2s,box-shadow .2s}
+.field:hover,.ui-trigger:hover,.drop textarea:hover{border-color:#e3cf9f}
+.field:focus,.drop textarea:focus,.ui-trigger[aria-expanded=true]{border-color:#e3cf9f;box-shadow:0 0 0 4px #e3cf9f33}
+.ui .ui-trigger{width:100%;justify-content:space-between;gap:12px;font-weight:400;padding:10px 18px;white-space:normal;text-align:left}
+.ui i{font-style:normal;color:#e3cf9f}
+.ui-empty{opacity:.6}
+.ui-pop{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:100%;padding:8px;border-radius:20px;border:1px solid #e3cf9f66;background:#0b1e38;box-shadow:0 30px 60px #000b;animation:ui-in .18s ease-out}
+.ui-list{display:flex;flex-direction:column;gap:2px;max-height:280px;overflow:auto;scrollbar-color:#e3cf9f66 transparent}
+.ui-pop button{box-shadow:none;transform:none;border-color:transparent;background:transparent;min-height:40px;border-radius:12px;padding:0 12px;justify-content:center}
+.ui-pop button:hover{transform:none;box-shadow:none;background:#e3cf9f24}
+.ui-pop .ui-list button{justify-content:space-between;gap:10px;min-height:48px;font-weight:400;text-align:left}
+.ui-pop button[aria-selected=true],.ui-pop button[aria-pressed=true]{background:linear-gradient(135deg,#f0e0b4,#cdb47c);color:#0b1c33;font-weight:700}
+.ui-pop button[aria-selected=true] i{color:#0b1c33}
+.ui-cal{max-width:340px;margin:auto}
+.ui-cal header{display:flex;align-items:center;justify-content:space-between}
+.ui-cal header strong{flex:1;text-align:center;font:700 21px 'Cormorant Garamond',Georgia,serif}
+.ui-cal header button{min-width:34px;padding:0;color:#e3cf9f;font-size:20px}
+.ui-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin:8px 0}
+.ui-days small{color:#e8d9b5;padding:4px 0}
+.ui-days button{padding:0;min-width:0;font-weight:400}
+.ui-pop .ui-days .today{border-color:#e3cf9f}
+.ui-pop .ui-today{width:100%;border-color:#e3cf9f55}
+.ui-step{display:flex;align-items:center;justify-content:space-between;padding:4px 6px}
+.ui-step output{font:700 28px 'Cormorant Garamond',Georgia,serif;color:#f0e0b4}
+.app input[type=checkbox]{appearance:none;width:24px;height:24px;margin-right:10px;vertical-align:middle;display:inline-grid;place-content:center;border-radius:8px;border:1px solid #e3cf9f99;background:#061327;cursor:pointer}
+.app input[type=checkbox]:checked{background:linear-gradient(135deg,#f0e0b4,#cdb47c)}
+.app input[type=checkbox]:checked::after{content:'✓';color:#0b1c33;font-weight:700}
+.app input[type=checkbox]:focus-visible{outline:3px solid #e3cf9f;outline-offset:2px}
+@keyframes ui-in{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ui-pop{animation:none}}

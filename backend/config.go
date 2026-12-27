@@ -21,9 +21,7 @@ type Config struct {
 	RatePerMin      int
 	CookieSecure    bool
 	Demo            bool
-	DatabaseURL     string
 	OpenAccess      bool
-	RetentionDays   int
 }
 
 func env(k, def string) string {
@@ -44,7 +42,6 @@ func loadConfig() (Config, error) {
 		RatePerMin:      20,
 		CookieSecure:    env("COOKIE_SECURE", "true") != "false",
 		Demo:            os.Getenv("DEMO_MODE") == "true",
-		DatabaseURL:     os.Getenv("DATABASE_URL"),
 		OpenAccess:      os.Getenv("OPEN_ACCESS") == "true",
 	}
 	for _, o := range strings.Split(os.Getenv("ALLOWED_ORIGINS"), ",") {
@@ -58,13 +55,6 @@ func loadConfig() (Config, error) {
 			return c, fmt.Errorf("RATE_LIMIT_PER_MIN debe ser un número mayor a 0")
 		}
 		c.RatePerMin = n
-	}
-	if v := os.Getenv("RETENTION_DAYS"); v != "" {
-		n, err := strconv.Atoi(v)
-		if err != nil || n < 0 {
-			return c, fmt.Errorf("RETENTION_DAYS debe ser un número de días (0 = no borrar automáticamente)")
-		}
-		c.RetentionDays = n
 	}
 	users, err := authx.ParseUsers(os.Getenv("AUTH_USERS"))
 	if err != nil {
@@ -80,9 +70,6 @@ func loadConfig() (Config, error) {
 	}
 	if !c.OpenAccess && len(c.Users) == 0 {
 		missing = append(missing, "AUTH_USERS (o OPEN_ACCESS=true para entrar sin login)")
-	}
-	if c.DatabaseURL == "" {
-		missing = append(missing, "DATABASE_URL")
 	}
 	if len(c.Origins) == 0 {
 		missing = append(missing, "ALLOWED_ORIGINS")

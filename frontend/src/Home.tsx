@@ -1,3 +1,4 @@
+import { Select } from './ui';
 import { useState } from 'react';
 import { norm } from './search';
 import type { Case, Report, Store, TemplateInfo } from './types';
@@ -24,9 +25,7 @@ export function Home({ store, templates, onNew, onOpen, onLogout }: { store: Sto
         <h2 className="text-2xl">Historial</h2>
         <div className="flex flex-wrap gap-2">
           <input className="field" aria-label="Buscar por expediente o tipo" placeholder="Buscar expediente o tipo" value={q} onChange={e => setQ(e.target.value)} />
-          <select className="field !w-auto" aria-label="Filtrar por estado" value={st} onChange={e => setSt(e.target.value)}>
-            <option value="">Todos</option>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
+          <Select hide label="Filtrar por estado" empty="Todos" value={st} onChange={setSt} options={[{ value: '', label: 'Todos' }, ...Object.entries(STATUS).map(([k, v]) => ({ value: k, label: String(v) }))]} />
         </div>
         {!list.length && <p>{store.reports.length ? 'Ningún informe coincide con la búsqueda.' : 'Aún no tienes informes. Empieza con «Nuevo informe».'}</p>}
         {list.map(r => (

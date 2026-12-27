@@ -1,3 +1,4 @@
+import { Select } from './ui';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import { mergePending, story, teamPayload, factsOf } from './model';
@@ -51,7 +52,7 @@ export function Questions({ report, template, caseData, onChange, onGenerated, o
           <div key={a.q} className="flex flex-col gap-2">
             <label htmlFor={`q${i}`} className="font-bold">{a.q}</label>
             <textarea id={`q${i}`} rows={2} value={a.a} onChange={e => set(i, { a: e.target.value })} />
-            <select className="field" aria-label={`Estado de la respuesta ${i + 1}`} value={a.status} onChange={e => set(i, { status: e.target.value as AnswerStatus })}>{OPTS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+            <Select hide label={`Estado de la respuesta ${i + 1}`} value={a.status} onChange={v => set(i, { status: v as AnswerStatus })} options={OPTS.map(([value, label]) => ({ value, label }))} />
           </div>
         ))}
         {!report.answers.length && <p>Tu relato es suficiente. Puedes generar el informe.</p>}

@@ -78,7 +78,7 @@ export default function App() {
   useEffect(() => { api.me().then(m => enter(m.email, m.demo, m.open)).catch(() => undefined).finally(() => setReady(true)); }, [enter]);
   useEffect(() => () => sync.current?.dispose(), []);
   useEffect(() => {
-    const h = (e: BeforeUnloadEvent) => { if (dirty.current.size) e.preventDefault(); };
+    const h = (e: BeforeUnloadEvent) => { if (storeRef.current.reports.length) e.preventDefault(); };
     window.addEventListener('beforeunload', h); return () => window.removeEventListener('beforeunload', h);
   }, []);
 
@@ -101,7 +101,7 @@ export default function App() {
   const create = async (d: NewData) => {
     const t = await api.template(d.templateId);
     setCache(c => ({ ...c, [t.id]: t }));
-    const r = newReport(d.caseData, t, d.mode, d.me, d.team, d.informants, user?.demo ?? false);
+    const r = { ...newReport(d.caseData, t, d.mode, d.me, d.team, d.informants, user?.demo ?? false), number: d.number, facts: d.facts };
     apply(s => ({ cases: d.isNew ? [...s.cases, d.caseData] : s.cases, reports: [r, ...s.reports] }));
     sync.current!.schedule(r);
     setCurId(r.id); setScreen('dictate');

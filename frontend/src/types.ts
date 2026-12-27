@@ -20,6 +20,7 @@ export interface PendingItem { text: string; done: boolean }
 export interface Report {
   id: string; caseId: string; templateId: string; templateVersion: string; mode: Mode;
   me: { name: string; discipline: string }; team: Member[]; informants: string[];
+  facts?: Record<string, string>;
   fragments: Fragment[]; asked: boolean; answers: QA[];
   number: string; sections: SectionOut[] | null; pending: PendingItem[]; annexes: Annex[];
   savry: Savry; status: Status; updatedAt: number; demo: boolean;

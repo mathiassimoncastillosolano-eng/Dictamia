@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -20,7 +19,6 @@ type server struct {
 	cfg     Config
 	cat     *Catalog
 	ai      *OpenAI
-	db      *sql.DB
 	loginRL *limiter
 }
 

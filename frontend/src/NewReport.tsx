@@ -1,100 +1,111 @@
-import { useMemo, useState } from 'react';
-import { api } from './api';
+import { useState, type ReactNode } from 'react';
 import { emptyMember, uid } from './model';
-import { searchTemplates } from './search';
+import { DatePicker, Select, Stepper } from './ui';
 import type { Case, Member, Mode, TemplateInfo } from './types';
 
-export interface NewData { caseData: Case; isNew: boolean; templateId: string; mode: Mode; me: { name: string; discipline: string }; team: Member[]; informants: string[] }
+export interface NewData { caseData: Case; isNew: boolean; templateId: string; mode: Mode; me: { name: string; discipline: string }; team: Member[]; informants: string[]; number: string; facts: Record<string, string> }
 
-export function NewReport({ cases, templates, onDone, onBack }: { cases: Case[]; templates: TemplateInfo[]; onDone: (d: NewData) => void; onBack: () => void }) {
-  const [step, setStep] = useState(1);
-  const [caseId, setCaseId] = useState(cases[0]?.id ?? 'new');
-  const [alias, setAlias] = useState('');
-  const [exp, setExp] = useState('');
-  const [q, setQ] = useState('');
+const STEPS = ['Informe', 'Expediente', 'Profesionales', 'Personas'];
+const split = (n: string) => { const [type, ...rest] = n.split(' · '); return [type, rest.join(' · ')]; };
+const dmy = (d: string) => d.split('-').reverse().join('/');
+const rolesFor = (id: string) =>
+  id.startsWith('infraccion') || id.startsWith('tutelar') ? ['Persona adolescente', 'Madre', 'Padre', 'Responsable del cuidado']
+  : id.startsWith('apoyos') ? ['Persona que requiere apoyo', 'Persona propuesta como apoyo', 'Familiar']
+  : id.startsWith('adopcion') ? ['Solicitante', 'Niña, niño o adolescente', 'Familiar']
+  : id.startsWith('violencia') ? ['Persona denunciante', 'Persona denunciada', 'Niña, niño o adolescente']
+  : ['Demandante', 'Demandado', 'Niña, niño o adolescente', 'Familiar'];
+
+const F = ({ label, children }: { label: string; children: ReactNode }) => <label className="flex flex-col gap-1 font-bold">{label}{children}</label>;
+
+export function NewReport({ templates, onDone, onBack }: { cases: Case[]; templates: TemplateInfo[]; onDone: (d: NewData) => void; onBack: () => void }) {
+  const [step, setStep] = useState(0);
+  const [type, setType] = useState('');
   const [tpl, setTpl] = useState('');
+  const [v, setV] = useState<Record<string, string>>({});
   const [mode, setMode] = useState<Mode>('sola');
   const [me, setMe] = useState({ name: '', discipline: 'Trabajo social' });
+  const [meRole, setMeRole] = useState('');
+  const [meSigns, setMeSigns] = useState(false);
   const [team, setTeam] = useState<Member[]>([]);
-  const [inf, setInf] = useState('');
-  const found = useMemo(() => searchTemplates(templates, q), [templates, q]);
-  const isNew = caseId === 'new';
-  const patch = (id: string, p: Partial<Member>) => setTeam(t => t.map(m => m.id === id ? { ...m, ...p } : m));
-  const ok1 = isNew ? alias.trim() && exp.trim() : true;
-  const ok3 = me.name.trim() && (mode === 'sola' || (team.length > 0 && team.every(m => m.name.trim() && m.discipline.trim())));
+  const [people, setPeople] = useState([{ name: '', role: '' }]);
+
+  const exhorto = tpl.includes('exhorto');
+  const memo = /^(conciliacion|regimen-visitas-razon|seguimiento|violencia|tutelar)/.test(tpl);
+  const input = (k: string, label: string, kind = 'text') => <F label={label}><input className="field" type={kind} maxLength={300} value={v[k] ?? ''} onChange={e => setV({ ...v, [k]: e.target.value })} /></F>;
+  const patch = (i: number, p: Partial<Member>) => setTeam(t => t.map((m, j) => j === i ? { ...m, ...p } : m));
+  const resize = (total: number) => { const n = Math.min(8, Math.max(1, total - 1)); setTeam(t => Array.from({ length: n }, (_, i) => t[i] ?? { ...emptyMember(), signs: false })); };
+
+  const dates = !!v.diligencia && !!v.emision && v.emision >= v.diligencia;
+  const ok = [
+    !!tpl,
+    ['expediente', 'numero', 'autoridad', 'motivo', ...(exhorto ? ['origen', 'exhorto'] : [])].every(k => v[k]?.trim()) && dates,
+    !!me.name.trim() && !!meRole.trim() && (mode === 'sola' ? meSigns : team.every(m => m.name.trim() && m.discipline.trim() && m.role.trim()) && (meSigns || team.some(m => m.signs))),
+    people.every(p => p.name.trim() && p.role.trim()),
+  ];
+  const signers = [...(meSigns ? [me.name] : []), ...(mode === 'acompanada' ? team.filter(m => m.signs).map(m => m.name) : [])].filter(Boolean).join(', ');
 
   const finish = () => {
-    const c = isNew ? { id: uid(), alias: alias.trim(), expediente: exp.trim() } : cases.find(x => x.id === caseId)!;
-    onDone({ caseData: c, isNew, templateId: tpl, mode, me, team: mode === 'acompanada' ? team : [], informants: inf.split('\n').map(s => s.trim()).filter(Boolean) });
+    const [kind, sub] = split(templates.find(t => t.id === tpl)!.name);
+    const exp = v.expediente.trim(), day = dmy(v.diligencia);
+    const facts: Record<string, string> = {
+      tipo_de_informe: kind, subtipo_de_informe: sub, numero_de_informe: v.numero,
+      numero_de_expediente: exp, expediente: exp, juzgado: v.autoridad, motivo_de_intervencion: v.motivo, asunto: v.motivo,
+      fecha: dmy(v.emision), fecha_de_emision: dmy(v.emision), fecha_de_diligencia: day,
+      fecha_de_entrevista_y_visita: day, fecha_de_visita: day, fecha_de_evaluacion: day,
+      profesional_responsable: `${me.name}, ${me.discipline}, ${meRole}`, firmantes_confirmados: signers,
+      ...(memo && v.ref ? { ref: v.ref } : {}),
+      ...(exhorto ? { autoridad_de_origen: v.origen, referencia_del_exhorto: v.exhorto } : {}),
+    };
+    people.forEach((p, i) => { facts[`persona_evaluada.${i + 1}`] = `${p.name} (${p.role})`; });
+    onDone({ caseData: { id: uid(), alias: exp, expediente: exp }, isNew: true, templateId: tpl, mode, me, team: mode === 'acompanada' ? team : [], informants: people.map(p => `${p.name} (${p.role})`), number: v.numero.trim(), facts });
   };
 
   return (
     <div className="flow !max-w-3xl">
       <h1 className="text-5xl">Nuevo informe</h1>
-      <ol className="steps">{['Caso', 'Documento', 'Participación'].map((s, i) => <li key={s} className={step > i ? 'on' : ''} aria-current={step === i + 1 ? 'step' : undefined}>{s}</li>)}</ol>
-
-      {step === 1 && <div className="drop !items-stretch !text-left">
-        <h2 className="text-2xl">¿Para qué caso?</h2>
-        <label htmlFor="case" className="font-bold">Caso</label>
-        <select id="case" className="field" value={caseId} onChange={e => setCaseId(e.target.value)}>
-          {cases.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.expediente}</option>)}<option value="new">Crear un caso nuevo</option>
-        </select>
-        {isNew && <>
-          <label htmlFor="alias" className="font-bold">Nombre corto (es el que verás en el historial)</label>
-          <input id="alias" className="field" value={alias} onChange={e => setAlias(e.target.value)} placeholder="Ej.: Caso 2026-04" />
-          <label htmlFor="exp" className="font-bold">N.º de expediente</label>
-          <input id="exp" className="field" value={exp} onChange={e => setExp(e.target.value)} />
+      <ol className="steps">{STEPS.map((s, i) => <li key={s} className={step >= i ? 'on' : ''} aria-current={step === i ? 'step' : undefined}>{s}</li>)}</ol>
+      <div className="drop !items-stretch !text-left flex flex-col gap-3">
+        {step === 0 && <>
+          <Select label="Tipo de informe" value={type} onChange={x => { setType(x); setTpl(''); }} options={[...new Set(templates.map(t => split(t.name)[0]))].map(x => ({ value: x, label: x }))} />
+          <Select label="Subtipo de informe" value={tpl} disabled={!type} onChange={setTpl} options={templates.filter(t => split(t.name)[0] === type).map(t => ({ value: t.id, label: split(t.name)[1] }))} />
         </>}
-      </div>}
-
-      {step === 2 && <div className="drop !items-stretch !text-left">
-        <h2 className="text-2xl">¿Qué documento entregarás?</h2>
-        <input className="field" type="search" aria-label="Buscar tipo de informe" placeholder="Busca: visitas, SAVRY, exhorto, bienes…" value={q} onChange={e => setQ(e.target.value)} />
-        <div role="radiogroup" aria-label="Tipo de informe" className="flex flex-col gap-2">
-          {found.map(t => (
-            <label key={t.id} className={`opt !h-auto !py-3 !justify-start ${tpl === t.id ? 'on' : ''}`}>
-              <input type="radio" name="tpl" className="sr-only" checked={tpl === t.id} onChange={() => setTpl(t.id)} />
-              <span><b>{t.number}. {t.name}</b><br /><small>{t.sections} apartados · <a href={api.wordUrl(t.id)} onClick={e => e.stopPropagation()}>Word base</a></small></span>
-            </label>
-          ))}
-          {!found.length && <p>No hay informes con «{q}». Prueba con otra palabra.</p>}
-        </div>
-      </div>}
-
-      {step === 3 && <div className="drop !items-stretch !text-left">
-        <h2 className="text-2xl">¿Cómo trabajaste?</h2>
-        <div className="flex gap-2" role="group" aria-label="Modalidad">
-          <button className={`opt grow ${mode === 'sola' ? 'on' : ''}`} aria-pressed={mode === 'sola'} onClick={() => setMode('sola')}>Trabajé sola</button>
-          <button className={`opt grow ${mode === 'acompanada' ? 'on' : ''}`} aria-pressed={mode === 'acompanada'} onClick={() => setMode('acompanada')}>Trabajé acompañada</button>
-        </div>
-        <label htmlFor="me" className="font-bold">Tu nombre (firma el informe)</label>
-        <input id="me" className="field" value={me.name} onChange={e => setMe({ ...me, name: e.target.value })} />
-        <label htmlFor="md" className="font-bold">Tu disciplina</label>
-        <input id="md" className="field" value={me.discipline} onChange={e => setMe({ ...me, discipline: e.target.value })} />
-        {mode === 'acompanada' && <>
-          <h3 className="text-xl">Profesionales que participaron</h3>
-          {team.map((m, i) => (
-            <fieldset key={m.id} className="flex flex-col gap-2 border border-white/20 rounded-2xl p-3">
-              <legend>Profesional {i + 1}</legend>
-              <input className="field" aria-label={`Nombre de la profesional ${i + 1}`} placeholder="Nombre" value={m.name} onChange={e => patch(m.id, { name: e.target.value })} />
-              <input className="field" aria-label={`Disciplina de la profesional ${i + 1}`} placeholder="Disciplina (psicología, derecho…)" value={m.discipline} onChange={e => patch(m.id, { discipline: e.target.value })} />
-              <input className="field" aria-label={`Rol de la profesional ${i + 1}`} placeholder="Rol (apoyó la visita, evaluó…)" value={m.role} onChange={e => patch(m.id, { role: e.target.value })} />
-              <input className="field" aria-label={`Acciones de la profesional ${i + 1}`} placeholder="Qué hizo en la diligencia" value={m.actions} onChange={e => patch(m.id, { actions: e.target.value })} />
-              <label><input type="checkbox" checked={m.signs} onChange={e => patch(m.id, { signs: e.target.checked })} /> Firmará el informe</label>
-              <label><input type="checkbox" checked={m.status === 'pendiente'} onChange={e => patch(m.id, { status: e.target.checked ? 'pendiente' : 'confirmado' })} /> Su aporte está pendiente</label>
-              <button onClick={() => setTeam(team.filter(x => x.id !== m.id))}>Quitar</button>
-            </fieldset>
-          ))}
-          <button onClick={() => setTeam([...team, emptyMember()])}>Agregar profesional</button>
+        {step === 1 && <>
+          {input('expediente', 'Número de expediente')}
+          {input('numero', 'Número de informe')}
+          <DatePicker label="Fecha de diligencia" value={v.diligencia ?? ''} onChange={x => setV({ ...v, diligencia: x })} />
+          <DatePicker label="Fecha de emisión" value={v.emision ?? ''} onChange={x => setV({ ...v, emision: x })} />
+          {v.diligencia && v.emision && !dates && <p role="alert">La emisión no puede ser anterior a la diligencia.</p>}
+          {input('autoridad', 'Juzgado o autoridad')}
+          {exhorto && <>{input('origen', 'Autoridad de origen')}{input('exhorto', 'Referencia del exhorto')}</>}
+          {memo && input('ref', 'Referencia (opcional)')}
+          <F label="Motivo de intervención"><textarea rows={3} maxLength={1000} value={v.motivo ?? ''} onChange={e => setV({ ...v, motivo: e.target.value })} /></F>
         </>}
-        <label htmlFor="inf" className="font-bold">Personas entrevistadas o informantes (una por línea)</label>
-        <textarea id="inf" rows={3} value={inf} onChange={e => setInf(e.target.value)} />
-      </div>}
-
+        {step === 2 && <>
+          <Select label="Modalidad de trabajo" value={mode} onChange={x => { setMode(x as Mode); if (x === 'acompanada' && !team.length) resize(2); }} options={[{ value: 'sola', label: 'Individual' }, { value: 'acompanada', label: 'Acompañado' }]} />
+          {mode === 'acompanada' && <Stepper label="Cantidad de profesionales (contándote)" value={team.length + 1} min={2} max={9} onChange={resize} />}
+          <F label="Tu nombre"><input className="field" value={me.name} onChange={e => setMe({ ...me, name: e.target.value })} /></F>
+          <F label="Tu disciplina"><input className="field" value={me.discipline} onChange={e => setMe({ ...me, discipline: e.target.value })} /></F>
+          <F label="Tu función"><input className="field" value={meRole} onChange={e => setMeRole(e.target.value)} /></F>
+          <label><input type="checkbox" checked={meSigns} onChange={e => setMeSigns(e.target.checked)} /> Confirmo que firmo el informe</label>
+          {mode === 'acompanada' && team.map((m, i) => <fieldset key={m.id} className="flex flex-col gap-2 border border-white/20 rounded-2xl p-3">
+            <legend>Profesional {i + 2}</legend>
+            {(['name', 'discipline', 'role'] as const).map((k, n) => { const label = ['Nombre', 'Disciplina', 'Función'][n]; return <input key={k} className="field" aria-label={`${label} del profesional ${i + 2}`} placeholder={label} value={m[k]} onChange={e => patch(i, { [k]: e.target.value })} />; })}
+            <label><input type="checkbox" checked={m.signs} onChange={e => patch(i, { signs: e.target.checked })} /> Firma confirmada</label>
+          </fieldset>)}
+          <p>Firmantes confirmados: {signers || 'ninguno todavía'}</p>
+        </>}
+        {step === 3 && <>
+          {people.map((p, i) => <div key={i} className="flex flex-wrap gap-2">
+            <input className="field grow" aria-label={`Nombre de la persona evaluada ${i + 1}`} placeholder="Nombre" value={p.name} onChange={e => setPeople(people.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} />
+            <div className="grow"><Select hide label={`Rol de la persona evaluada ${i + 1}`} empty="Rol" value={p.role} options={[...rolesFor(tpl), 'Otra persona informante'].map(r => ({ value: r, label: r }))} onChange={r => setPeople(people.map((x, j) => j === i ? { ...x, role: r } : x))} /></div>
+            {people.length > 1 && <button onClick={() => setPeople(people.filter((_, j) => j !== i))}>Quitar</button>}
+          </div>)}
+          <button disabled={people.length >= 20} onClick={() => setPeople([...people, { name: '', role: '' }])}>Agregar persona</button>
+        </>}
+      </div>
       <div className="flex gap-3 flex-wrap">
-        <button onClick={() => step === 1 ? onBack() : setStep(step - 1)}>Volver</button>
-        {step < 3 && <button className="pri" disabled={step === 1 ? !ok1 : !tpl} onClick={() => setStep(step + 1)}>Continuar</button>}
-        {step === 3 && <button className="pri" disabled={!ok3} onClick={finish}>Empezar</button>}
+        <button onClick={() => step ? setStep(step - 1) : onBack()}>Volver</button>
+        <button className="pri" disabled={!ok[step]} onClick={() => step < 3 ? setStep(step + 1) : finish()}>{step < 3 ? 'Continuar' : 'Ir al dictado'}</button>
       </div>
     </div>
   );

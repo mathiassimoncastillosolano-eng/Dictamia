@@ -27,7 +27,7 @@ export function teamPayload(r: Report) {
 }
 
 export function factsOf(r: Report, c: Case | undefined): Record<string, string> {
-  const f: Record<string, string> = {};
+  const f: Record<string, string> = { ...r.facts };
   if (c?.expediente) f.expediente = c.expediente;
   r.informants.filter(Boolean).forEach((n, i) => { f[`informante.${i + 1}`] = n; });
   if (r.templateId === 'infraccion-con-savry' && r.savry.validado && r.savry.responsable.trim()) {
@@ -62,15 +62,11 @@ export function mergePending(old: PendingItem[], incoming: string[]): PendingIte
 }
 
 export const key = (email: string) => `dictamia:v2:${email}`;
-export function loadStore(email: string, storage: Storage = localStorage): Store {
-  try {
-    const s = JSON.parse(storage.getItem(key(email)) ?? 'null') as Store | null;
-    if (s && Array.isArray(s.cases) && Array.isArray(s.reports)) return s;
-  } catch { /* datos dañados: empezar vacío sin romper */ }
+export function loadStore(_email: string): Store {
   return { cases: [], reports: [] };
 }
-export function saveStore(email: string, s: Store, storage: Storage = localStorage): boolean {
-  try { storage.setItem(key(email), JSON.stringify(s)); return true; } catch { return false; }
+export function saveStore(_email: string, _s: Store): boolean {
+  return true;
 }
 
 /** Completa los campos que un informe guardado antes de una versión nueva pudiera no traer. */
