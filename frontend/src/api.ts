@@ -1,5 +1,7 @@
+import raw from './templates.json';
 import type { DraftOut, Template, TemplateInfo } from './types';
 
+const catalog = raw as unknown as Template[];
 const BASE = ((import.meta.env.VITE_API_URL as string | undefined) ?? '').replace(/\/$/, '');
 
 export class ApiError extends Error {
@@ -44,8 +46,8 @@ export const api = {
   login: (email: string, password: string) => call<{ email: string; demo: boolean }>('/api/login', json({ email, password })),
   logout: () => call<{ ok: boolean }>('/api/logout', json({})),
   me: () => call<{ email: string; demo: boolean; open?: boolean }>('/api/me'),
-  templates: () => call<TemplateInfo[]>('/api/templates'),
-  template: (id: string) => call<Template>(`/api/templates/${id}`),
+  templates: async (): Promise<TemplateInfo[]> => catalog.map(t => ({ id: t.id, number: t.number, name: t.name, version: t.version, aliases: t.aliases, sections: t.sections.length })),
+  template: async (id: string): Promise<Template> => catalog.find(t => t.id === id)!,
   wordUrl: (id: string) => `${BASE}/api/templates/${id}/word`,
   questions: (r: DraftRequest) => call<{ questions: string[]; demo: boolean }>('/api/questions', json(r)),
   draft: (r: DraftRequest) => call<DraftOut>('/api/draft', json(r)),

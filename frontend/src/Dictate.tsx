@@ -68,7 +68,11 @@ export function Dictate({ report, template, onChange, onNext, onExit }: { report
         <p className="opacity-75">{template.name}</p>
         <div className="drop !items-stretch">
           <div className="flex flex-wrap gap-2 justify-center">
-            <button className={`pri ${rec.recording ? 'on' : ''}`} aria-pressed={rec.recording} onClick={() => toggle()}>{rec.recording ? `Detener (${rec.seconds}s)` : 'Grabar'}</button>
+            <button className={`mic ${rec.recording ? 'on' : ''}`} aria-pressed={rec.recording} aria-label={rec.recording ? `Detener (${rec.seconds}s)` : 'Grabar'} onClick={() => toggle()}>
+              {rec.recording ? <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" /></svg>
+                : <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>}
+            </button>
+            <span className="basis-full" aria-live="polite">{rec.recording ? `Grabando ${rec.seconds}s. Toca para detener.` : 'Toca el micrófono para dictar'}</span>
             <button aria-expanded={guide} aria-controls="guia" onClick={() => setGuide(!guide)}>Ver guía de dictado</button>
             <button onClick={() => addFragment('escrito')}>Escribir</button>
             <label className="btn">Subir audio<input type="file" accept="audio/*" onChange={e => { upload(e.target.files?.[0]); e.target.value = ''; }} /></label>

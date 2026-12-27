@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { ApiError, api, type ServerReport } from './api';
 import { Dictate } from './Dictate';
-import { Home } from './Home';
 import { Login } from './Login';
 import { loadStore, newReport, normalize, saveStore } from './model';
 import { NewReport, type NewData } from './NewReport';
@@ -25,6 +24,7 @@ export default function App() {
   const [templates, setTemplates] = useState<TemplateInfo[]>([]);
   const [cache, setCache] = useState<Record<string, Template>>({});
   const [screen, setScreen] = useState<Screen>('home');
+  const [formKey, setFormKey] = useState(0);
   const [curId, setCurId] = useState('');
   const [note, setNote] = useState('');
   const [saveState, setSaveState] = useState<SaveState>('idle');
@@ -75,7 +75,10 @@ export default function App() {
     try { setTemplates(await api.templates()); } catch (e) { setNote(e instanceof Error ? e.message : 'No se pudo cargar el catálogo.'); }
   }, []);
 
-  useEffect(() => { api.me().then(m => enter(m.email, m.demo, m.open)).catch(() => undefined).finally(() => setReady(true)); }, [enter]);
+  useEffect(() => { api.me().then(m => enter(m.email, m.demo, m.open)).catch(async e => {
+    if (e?.status === 401) return;
+    await enter('local', false, true); setNote('No hay conexión con el servidor. Puedes llenar el formulario, pero para transcribir y generar debes iniciar el backend.');
+  }).finally(() => setReady(true)); }, [enter]);
   useEffect(() => () => sync.current?.dispose(), []);
   useEffect(() => {
     const h = (e: BeforeUnloadEvent) => { if (storeRef.current.reports.length) e.preventDefault(); };
@@ -132,7 +135,14 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="app">
         <div className="sky" aria-hidden><b /><b /><b /></div>
-        <main className="main" style={{ flex: 1 }}>
+        {user && <nav className="side" aria-label="Informes">
+          <div className="brand"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden><path d="M28 1a27 27 0 1 1 0 54H4a3 3 0 0 1-3-3V28A27 27 0 0 1 28 1z" fill="#f5ecd7"/><path d="M19 15h9a13 13 0 0 1 0 26h-9z" fill="none" stroke="#0b1c33" strokeWidth="4"/><path d="M25 25v6M29 22v12M33 25v6" stroke="#a98a4b" strokeWidth="2"/></svg>Dictamia</div>
+          <button onClick={() => { setCurId(''); setFormKey(k => k + 1); setScreen('home'); }}>Nuevo informe</button>
+          <h3>Historial</h3>
+          {store.reports.map(r => <button key={r.id} className="hist" aria-current={r.id === curId ? 'page' : undefined} onClick={() => open(r)}>{store.cases.find(c => c.id === r.caseId)?.expediente ?? 'Informe'}</button>)}
+          {!user.open && <button onClick={logout}>Cerrar sesión</button>}
+        </nav>}
+        <main className="main">
           {user?.demo && <p role="note" className="opt on">Modo demostración: los textos no son reales y no se usa OpenAI.</p>}
           {conflict && <div role="alert" className="drop !items-stretch"><b>Este informe cambió en otro lugar (otro equipo o pestaña).</b>
             <div className="flex gap-2 flex-wrap"><button onClick={() => resolve(true)}>Usar la versión del servidor</button><button className="pri" onClick={() => resolve(false)}>Guardar la mía encima</button></div></div>}
@@ -140,8 +150,7 @@ export default function App() {
             <motion.div key={view} className="w-full flex flex-col items-center gap-5" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }}>
               {!ready ? <p role="status">Cargando…</p>
                 : !user ? <Login onLogin={enter} />
-                : screen === 'home' ? <Home store={store} templates={templates} onNew={() => setScreen('new')} onOpen={open} onLogout={user.open ? undefined : logout} />
-                : screen === 'new' ? <NewReport cases={store.cases} templates={templates} onBack={() => setScreen('home')} onDone={d => { void create(d); }} />
+                : screen === 'home' || screen === 'new' ? <NewReport key={formKey} cases={store.cases} templates={templates} onBack={() => setScreen('home')} onDone={d => { void create(d); }} />
                 : !cur || !tpl ? <p role="status">Cargando informe…</p>
                 : screen === 'dictate' ? <Dictate report={cur} template={tpl} onChange={setReport} onExit={() => setScreen('home')} onNext={() => setScreen('questions')} />
                 : screen === 'questions' ? <Questions report={cur} template={tpl} caseData={store.cases.find((c: Case) => c.id === cur.caseId)} onChange={setReport} onGenerated={r => { setReport(r); setScreen('review'); }} onBack={() => { setReport({ ...cur, status: 'dictado' }); setScreen('dictate'); }} />
