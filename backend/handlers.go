@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,6 +20,7 @@ type server struct {
 	cfg     Config
 	cat     *Catalog
 	ai      *OpenAI
+	db      *sql.DB
 	loginRL *limiter
 }
 
@@ -209,6 +211,10 @@ func aiFail(w http.ResponseWriter, err error, what string) {
 var dummyHash, _ = authx.Hash("contraseña-ficticia-para-igualar-tiempos")
 
 func (s *server) login(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.OpenAccess {
+		fail(w, http.StatusNotFound, "sin_login", "esta instalación no usa inicio de sesión")
+		return
+	}
 	if !s.loginRL.allow(clientIP(r)) {
 		fail(w, http.StatusTooManyRequests, "limite", "demasiados intentos, espera un minuto")
 		return
@@ -243,7 +249,7 @@ func (s *server) logout(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) me(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, 200, map[string]any{"email": r.Header.Get("X-User"), "demo": s.cfg.Demo})
+	writeJSON(w, 200, map[string]any{"email": r.Header.Get("X-User"), "demo": s.cfg.Demo, "open": s.cfg.OpenAccess})
 }
 
 // ---------- plantillas ----------

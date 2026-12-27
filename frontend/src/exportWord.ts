@@ -25,12 +25,12 @@ function size(data: Uint8Array, type: 'png' | 'jpg'): { w: number; h: number } {
   return { w: 4, h: 3 };
 }
 
-function annexBlocks(annexes: Annex[]): Block[] {
+function annexBlocks(annexes: Annex[], images: Record<string, string>): Block[] {
   const out: Block[] = [];
   annexes.forEach((a, i) => {
     out.push(para(`Anexo ${i + 1}. ${a.caption}${a.action ? ` — ${a.action}` : ''}${a.date ? ` (${a.date})` : ''}`, { bold: true }));
-    if (a.type === 'foto' && a.dataUrl.startsWith('data:image/')) {
-      const { data, type } = dataBytes(a.dataUrl); const s = size(data, type);
+    if (a.type === 'foto' && images[a.id]?.startsWith('data:image/')) {
+      const { data, type } = dataBytes(images[a.id]); const s = size(data, type);
       const w = Math.min(420, s.w);
       out.push(new d.Paragraph({ alignment: d.AlignmentType.CENTER, spacing: { after: 200 }, children: [new d.ImageRun({ type, data, transformation: { width: w, height: Math.round(w * s.h / s.w) } })] }));
     }
@@ -50,12 +50,16 @@ function signatures(r: Report): Block[] {
   return [new d.Table({ width: { size: 100, type: d.WidthType.PERCENTAGE }, rows: [new d.TableRow({ cantSplit: true, children: cells })] }), new d.Paragraph({ spacing: { after: 240 }, children: [] })];
 }
 
-function sectionBlocks(sec: Section, o: SectionOut | undefined, r: Report): Block[] {
+function sectionBlocks(sec: Section, o: SectionOut | undefined, r: Report, images: Record<string, string>): Block[] {
   const out: Block[] = [];
   if (sec.attach && !r.annexes.length) return out;
   if (sec.kind === 'section' && sec.title) out.push(new d.Paragraph({ heading: HEAD[Math.min(sec.level, 3)], keepNext: true, children: [new d.TextRun(sec.title)] }));
-  if (sec.attach) return [...out, ...annexBlocks(r.annexes)];
+  if (sec.attach) return [...out, ...annexBlocks(r.annexes, images)];
   if (!o) return out;
+  if (sec.id === 'factores-de-riesgo-historicos' && r.savry.validado) {
+    const s = r.savry;
+    out.push(para(`Instrumento SAVRY${s.version ? `, versión ${s.version}` : ''}, aplicado por ${s.responsable}${s.fecha ? ` el ${s.fecha}` : ''}. Los registros fueron validados por la profesional responsable.`));
+  }
   if (!sec.container) for (const t of o.text.split(/\n{2,}/)) if (t.trim()) out.push(para(t.trim()));
   const tb = sec.table;
   if (tb?.kind === 'ficha' && tb.rows && tb.fields) {
@@ -79,9 +83,9 @@ function sectionBlocks(sec: Section, o: SectionOut | undefined, r: Report): Bloc
 }
 
 /** Construye el Word final desde la misma plantilla y versión con que se redactó. */
-export function buildDocument(t: Template, r: Report, opts: { draft: boolean }): d.Document {
+export function buildDocument(t: Template, r: Report, opts: { draft: boolean; images?: Record<string, string> }): d.Document {
   const children: Block[] = [new d.Paragraph({ heading: d.HeadingLevel.TITLE, alignment: d.AlignmentType.CENTER, spacing: { after: 240 }, children: [new d.TextRun(t.title.replace('[número de informe]', r.number.trim() || '[Por confirmar]'))] })];
-  for (const sec of t.sections) children.push(...sectionBlocks(sec, r.sections?.find(s => s.id === sec.id), r));
+  for (const sec of t.sections) children.push(...sectionBlocks(sec, r.sections?.find(s => s.id === sec.id), r, opts.images ?? {}));
   return new d.Document({
     creator: 'Dictamia', title: t.name,
     styles: { default: { document: { run: { font: 'Arial', size: 22 } } } },
@@ -93,8 +97,12 @@ export function buildDocument(t: Template, r: Report, opts: { draft: boolean }):
   });
 }
 
-export async function downloadWord(t: Template, r: Report, draft: boolean) {
-  const blob = await d.Packer.toBlob(buildDocument(t, r, { draft }));
+const asDataUrl = (b: Blob) => new Promise<string>((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result as string); f.onerror = () => no(f.error); f.readAsDataURL(b); });
+
+export async function downloadWord(t: Template, r: Report, draft: boolean, loadImage: (annexId: string) => Promise<Blob>) {
+  const images: Record<string, string> = {};
+  for (const a of r.annexes) images[a.id] = await asDataUrl(await loadImage(a.id));
+  const blob = await d.Packer.toBlob(buildDocument(t, r, { draft, images }));
   const url = URL.createObjectURL(blob);
   Object.assign(document.createElement('a'), { href: url, download: `${t.id}${draft ? '-borrador' : ''}.docx` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1500);

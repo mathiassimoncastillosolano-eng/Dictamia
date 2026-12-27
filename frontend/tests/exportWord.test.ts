@@ -23,11 +23,12 @@ function synthetic(t: Template): Report {
   const r = newReport({ id: 'c', alias: 'x', expediente: '1' }, t, 'acompanada', { name: 'Ana Prueba', discipline: 'Trabajo social' },
     [{ id: 'm', name: 'Lucía Ficticia', discipline: 'Psicología', role: 'apoyo', actions: '', contribution: '', signs: true, status: 'confirmado' },
      { id: 'n', name: 'Pedro Ficticio', discipline: 'Derecho', role: 'asistió', actions: '', contribution: '', signs: false, status: 'confirmado' }], [], false);
-  return { ...r, number: '123-2026', sections, annexes: [{ id: 'a', caption: 'Fachada', date: '01/02/2026', action: 'Visita domiciliaria', type: 'foto', dataUrl: PNG }] };
+  return { ...r, number: '123-2026', sections, annexes: [{ id: 'a', caption: 'Fachada', date: '01/02/2026', action: 'Visita domiciliaria', type: 'foto', size: 70 }],
+    savry: { responsable: 'Psic. Lucía Ficticia', fecha: '01/02/2026', version: '2.0', validado: true } };
 }
 
 async function read(t: Template, r: Report, draft: boolean) {
-  const buf = await Packer.toBuffer(buildDocument(t, r, { draft }));
+  const buf = await Packer.toBuffer(buildDocument(t, r, { draft, images: { a: PNG } }));
   const zip = await JSZip.loadAsync(buf);
   const doc = await zip.file('word/document.xml')!.async('string');
   const header = Object.keys(zip.files).filter(f => f.startsWith('word/header')).length;
@@ -47,6 +48,8 @@ describe.each(templates)('Word final · $number $name', t => {
     expect((doc.match(/<w:tbl>/g) ?? []).length).toBe(tables + sig);
     for (const banned of ['Qué incluir', 'Nota de uso', 'Uso de la guía', 'Bloque del formato', '[Completar]', 'Insertar archivo', '[número de informe]', 'Indicación de redacción']) expect(text).not.toContain(banned);
     expect(text).toContain('123-2026');
+    if (t.id === 'infraccion-con-savry') expect(text).toContain('Instrumento SAVRY, versión 2.0, aplicado por Psic. Lucía Ficticia');
+    else expect(text).not.toContain('Instrumento SAVRY');
     for (const s of t.sections.filter(x => x.table?.kind === 'ficha')) expect(text).toContain(`Valor ${s.table!.fields![0].key}`);
     for (const s of t.sections.filter(x => x.table?.kind === 'grid')) expect(text).toContain('Celda 1-0');
     if (sig) { expect(text).toContain('Ana Prueba'); expect(text).toContain('Lucía Ficticia'); expect(text).not.toContain('Pedro Ficticio'); }

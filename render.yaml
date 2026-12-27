@@ -1,3 +1,9 @@
+databases:
+  - name: dictamia-db
+    plan: basic-256mb        # elige el plan que prefieras; los planes gratuitos de Render vencen
+    databaseName: dictamia
+    user: dictamia
+
 services:
   - type: web
     name: dictamia-api
@@ -7,21 +13,31 @@ services:
     healthCheckPath: /healthz
     autoDeploy: true
     envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: dictamia-db, property: connectionString }
       - key: OPENAI_API_KEY
-        sync: false
-      - key: SESSION_SECRET
-        sync: false
-      - key: AUTH_USERS
-        sync: false
+        sync: false            # TÚ pones el valor
       - key: ALLOWED_ORIGINS
-        sync: false
+        sync: false            # TÚ pones la dirección del frontend, sin barra final
+      - key: OPEN_ACCESS
+        value: "true"          # true = se entra directo, sin login ni cookies
       - key: OPENAI_MODEL
         value: gpt-4o-mini
       - key: OPENAI_TRANSCRIBE_MODEL
         value: gpt-4o-transcribe
       - key: RATE_LIMIT_PER_MIN
         value: "30"
-      - key: COOKIE_SECURE
-        value: "true"
+      - key: RETENTION_DAYS
+        value: "0"             # 0 = no borrar automáticamente; p. ej. 365 borra lo que lleve un año sin cambios
       - key: DEMO_MODE
         value: "false"
+
+  - type: web
+    name: dictamia-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false            # TÚ pones la dirección del backend

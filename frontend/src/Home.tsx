@@ -4,7 +4,7 @@ import type { Case, Report, Store, TemplateInfo } from './types';
 
 export const STATUS: Record<Report['status'], string> = { dictado: 'En dictado', preguntas: 'Con preguntas', borrador: 'Borrador', revisado: 'Revisado' };
 
-export function Home({ store, templates, onNew, onOpen, onLogout }: { store: Store; templates: TemplateInfo[]; onNew: () => void; onOpen: (r: Report) => void; onLogout: () => void }) {
+export function Home({ store, templates, onNew, onOpen, onLogout }: { store: Store; templates: TemplateInfo[]; onNew: () => void; onOpen: (r: Report) => void; onLogout?: () => void }) {
   const [q, setQ] = useState('');
   const [st, setSt] = useState('');
   const caseOf = (r: Report): Case | undefined => store.cases.find(c => c.id === r.caseId);
@@ -18,7 +18,7 @@ export function Home({ store, templates, onNew, onOpen, onLogout }: { store: Sto
       <div className="flex flex-wrap gap-3">
         <button className="pri" onClick={onNew}>Nuevo informe</button>
         {last && <button onClick={() => onOpen(last)}>Continuar borrador</button>}
-        <button onClick={onLogout}>Cerrar sesión</button>
+        {onLogout && <button onClick={onLogout}>Cerrar sesión</button>}
       </div>
       <div className="drop !items-stretch !text-left">
         <h2 className="text-2xl">Historial</h2>

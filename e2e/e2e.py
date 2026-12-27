@@ -25,6 +25,8 @@ def run(p, label, size, shots):
     ok(f'[{label}] el secreto no está en el bundle', 'sk-test' not in page.content() and 'APP_TOKEN' not in page.content())
     page.wait_for_timeout(1300); page.screenshot(path=f'/tmp/e2e-out/{label}-1b-home.png')
     page.get_by_role('button',name='Nuevo informe').click()
+    page.wait_for_selector('#case, #alias')
+    if page.locator('#case').count(): page.locator('#case').select_option('new')
     page.get_by_label(re.compile('Nombre corto')).fill('Caso e2e'); page.get_by_label('N.º de expediente').fill('555-2026')
     page.get_by_role('button',name='Continuar').click()
     page.get_by_role('searchbox').fill('razón'); 
@@ -68,7 +70,7 @@ def run(p, label, size, shots):
     ok(f'[{label}] el foco con teclado es visible', focus[0]!='BODY' and (focus[1]!='none' or focus[3]!='none'), focus)
     # recarga: el informe se recupera
     page.reload(); expect(page.get_by_role('heading',name='¿Qué haremos hoy?')).to_be_visible(timeout=15000)
-    page.get_by_role('button',name=re.compile('Caso e2e')).click(); expect(page.get_by_role('heading',name='Revisa tu informe')).to_be_visible()
+    page.get_by_role('button',name=re.compile('Caso e2e')).first.click(); expect(page.get_by_role('heading',name='Revisa tu informe')).to_be_visible()
     ok(f'[{label}] recargar conserva el informe', page.get_by_label('N.º de informe').input_value()=='55-2026')
     real=[e for e in errors if 'ERR_NAME_NOT_RESOLVED' not in e and '401' not in e]
     ok(f'[{label}] sin errores de JavaScript ni de consola (salvo fuentes sin internet y los 401 esperados)', not real, real[:3])

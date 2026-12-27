@@ -14,6 +14,9 @@ import (
 
 const cookieName = "dictamia_session"
 
+// openUser es la identidad única con que se guardan los datos cuando no hay login (OPEN_ACCESS=true).
+const openUser = "acceso-directo"
+
 func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
@@ -42,7 +45,7 @@ func cors(origins []string, next http.Handler) http.Handler {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Dictamia")
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
 			w.Header().Set("Access-Control-Max-Age", "600")
 		}
 		if r.Method == http.MethodOptions {
@@ -68,6 +71,11 @@ type ctxKey struct{}
 
 func (s *server) session(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if s.cfg.OpenAccess { // sin login ni cookies: todo el que llegue usa el mismo espacio de trabajo
+			r.Header.Set("X-User", openUser)
+			next.ServeHTTP(w, r)
+			return
+		}
 		c, err := r.Cookie(cookieName)
 		if err != nil {
 			fail(w, http.StatusUnauthorized, "sesion", "inicia sesión")

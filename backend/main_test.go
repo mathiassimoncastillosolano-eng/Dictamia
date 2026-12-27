@@ -3,6 +3,7 @@ package main
 import (
 	"archive/zip"
 	"bytes"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -10,6 +11,8 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
+	"os"
 	"regexp"
 	"strings"
 	"sync"
@@ -100,6 +103,7 @@ func newFake() *fakeAI {
 }
 
 type tenv struct {
+	db     *sql.DB
 	h      http.Handler
 	ai     *fakeAI
 	cfg    Config
@@ -110,12 +114,41 @@ var testHash string
 
 func init() { testHash, _ = authx.Hash("clave-de-prueba-1") }
 
+func testDB(t *testing.T) *sql.DB {
+	t.Helper()
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("define TEST_DATABASE_URL (PostgreSQL) para ejecutar esta prueba")
+	}
+	admin, err := sql.Open("postgres", dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	schema := fmt.Sprintf("t_%d", time.Now().UnixNano())
+	if _, err := admin.Exec("CREATE SCHEMA " + schema); err != nil {
+		t.Fatal(err)
+	}
+	u, _ := url.Parse(dsn)
+	q := u.Query()
+	q.Set("search_path", schema)
+	u.RawQuery = q.Encode()
+	db, err := openDB(u.String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := migrate(db); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { db.Close(); admin.Exec("DROP SCHEMA " + schema + " CASCADE"); admin.Close() })
+	return db
+}
+
 func setup(t *testing.T, mut func(*Config)) *tenv {
 	t.Helper()
 	ai := newFake()
 	t.Cleanup(ai.Close)
 	cfg := Config{APIKey: "sk-test", Model: "m", TranscribeModel: "tm", BaseURL: ai.URL, SessionSecret: []byte(strings.Repeat("s", 32)),
-		Users: map[string]string{"ana@x.pe": testHash}, Origins: []string{"https://app.test"}, RatePerMin: 1000, CookieSecure: true}
+		Users: map[string]string{"ana@x.pe": testHash, "bea@x.pe": testHash}, Origins: []string{"https://app.test"}, RatePerMin: 1000, CookieSecure: true}
 	if mut != nil {
 		mut(&cfg)
 	}
@@ -123,8 +156,9 @@ func setup(t *testing.T, mut func(*Config)) *tenv {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, h := newServer(cfg, cat)
-	return &tenv{h: h, ai: ai, cfg: cfg}
+	db := testDB(t)
+	_, h := newServer(cfg, cat, db)
+	return &tenv{h: h, ai: ai, cfg: cfg, db: db}
 }
 
 func (e *tenv) do(method, path, body string, hdr map[string]string) *httptest.ResponseRecorder {
@@ -149,9 +183,19 @@ func (e *tenv) do(method, path, body string, hdr map[string]string) *httptest.Re
 	return w
 }
 
-func (e *tenv) login(t *testing.T) {
+func (e *tenv) login(t *testing.T) { t.Helper(); e.loginAs(t, "Ana@x.pe") }
+
+func (e *tenv) as(t *testing.T, email string) *tenv {
 	t.Helper()
-	w := e.do("POST", "/api/login", `{"email":"Ana@x.pe","password":"clave-de-prueba-1"}`, nil)
+	c := *e
+	c.cookie = nil
+	c.loginAs(t, email)
+	return &c
+}
+
+func (e *tenv) loginAs(t *testing.T, email string) {
+	t.Helper()
+	w := e.do("POST", "/api/login", `{"email":"`+email+`","password":"clave-de-prueba-1"}`, nil)
 	if w.Code != 200 {
 		t.Fatalf("login: %d %s", w.Code, w.Body)
 	}
@@ -322,6 +366,16 @@ func TestAuthAndSecurity(t *testing.T) {
 	e.do("POST", "/api/logout", "{}", nil)
 	if w := e.do("OPTIONS", "/api/draft", "", nil); w.Code != 204 || w.Header().Get("Access-Control-Allow-Credentials") != "true" {
 		t.Fatalf("preflight: %d", w.Code)
+	}
+	// el navegador bloquea PUT y DELETE entre orígenes si el preflight no los permite
+	pre := e.do("OPTIONS", "/api/reports/x", "", map[string]string{"Access-Control-Request-Method": "PUT"})
+	for _, m := range []string{"GET", "POST", "PUT", "DELETE"} {
+		if !strings.Contains(pre.Header().Get("Access-Control-Allow-Methods"), m) {
+			t.Fatalf("el preflight no permite %s: %q", m, pre.Header().Get("Access-Control-Allow-Methods"))
+		}
+	}
+	if !strings.Contains(pre.Header().Get("Access-Control-Allow-Headers"), "X-Dictamia") {
+		t.Fatal("el preflight debe permitir X-Dictamia")
 	}
 }
 
@@ -512,8 +566,16 @@ func TestSavryNeverScored(t *testing.T) {
 	if checked != 6 {
 		t.Fatalf("secciones SAVRY revisadas: %d", checked)
 	}
+	// un registro sin firma de la responsable sigue sin valer
+	w = e.do("POST", "/api/draft", draftBody("infraccion-con-savry", `,"facts":{"savry.validado":"sí"}`), nil)
+	json.Unmarshal(w.Body.Bytes(), &out)
+	for _, s := range out.Sections {
+		if s.ID == "factores-de-riesgo-historicos" && strings.HasPrefix(s.Rows[0][1], "Alto-") {
+			t.Fatal("sin responsable no se acepta el registro SAVRY")
+		}
+	}
 	// con registros validados por la profesional sí se conservan
-	w = e.do("POST", "/api/draft", draftBody("infraccion-con-savry", `,"facts":{"savry.historicos":"validado por la psicóloga"}`), nil)
+	w = e.do("POST", "/api/draft", draftBody("infraccion-con-savry", `,"facts":{"savry.validado":"sí","savry.responsable":"Psic. Lucía","savry.version":"2.0"}`), nil)
 	json.Unmarshal(w.Body.Bytes(), &out)
 	for _, s := range out.Sections {
 		if s.ID == "factores-de-riesgo-historicos" && !strings.HasPrefix(s.Rows[0][1], "Alto-") {
@@ -697,18 +759,20 @@ func TestDemoMode(t *testing.T) {
 }
 
 func TestConfig(t *testing.T) {
-	for _, k := range []string{"OPENAI_API_KEY", "SESSION_SECRET", "AUTH_USERS", "ALLOWED_ORIGINS", "RATE_LIMIT_PER_MIN", "DEMO_MODE", "COOKIE_SECURE"} {
+	for _, k := range []string{"OPENAI_API_KEY", "SESSION_SECRET", "AUTH_USERS", "ALLOWED_ORIGINS", "RATE_LIMIT_PER_MIN", "DEMO_MODE", "COOKIE_SECURE", "DATABASE_URL", "RETENTION_DAYS"} {
 		t.Setenv(k, "")
 	}
-	if _, err := loadConfig(); err == nil || !strings.Contains(err.Error(), "OPENAI_API_KEY") || !strings.Contains(err.Error(), "SESSION_SECRET") {
+	if _, err := loadConfig(); err == nil || !strings.Contains(err.Error(), "OPENAI_API_KEY") || !strings.Contains(err.Error(), "SESSION_SECRET") || !strings.Contains(err.Error(), "DATABASE_URL") {
 		t.Fatalf("debe listar lo que falta: %v", err)
 	}
 	t.Setenv("OPENAI_API_KEY", "k")
+	t.Setenv("DATABASE_URL", "postgres://u:p@h/db")
+	t.Setenv("RETENTION_DAYS", "90")
 	t.Setenv("SESSION_SECRET", strings.Repeat("a", 32))
 	t.Setenv("AUTH_USERS", "a@x.pe:"+testHash)
 	t.Setenv("ALLOWED_ORIGINS", "https://app.test/, https://otro.test")
 	c, err := loadConfig()
-	if err != nil || len(c.Origins) != 2 || c.Origins[0] != "https://app.test" || !c.CookieSecure || c.Model == "" {
+	if err != nil || len(c.Origins) != 2 || c.Origins[0] != "https://app.test" || !c.CookieSecure || c.Model == "" || c.RetentionDays != 90 {
 		t.Fatalf("config válida: %+v %v", c, err)
 	}
 	t.Setenv("SESSION_SECRET", "corto")
@@ -732,4 +796,14 @@ func TestConcurrentDrafts(t *testing.T) {
 		}(i)
 	}
 	wg.Wait()
+}
+
+func TestSmokeWavIsValid(t *testing.T) {
+	w := wavTone()
+	if len(w) != 44+32000 || string(w[:4]) != "RIFF" || string(w[8:16]) != "WAVEfmt " || string(w[36:40]) != "data" {
+		t.Fatalf("WAV inválido: %d bytes", len(w))
+	}
+	if ext, _ := sniffAudio(w); ext != "wav" {
+		t.Fatal("el servidor debe reconocer el WAV de prueba")
+	}
 }

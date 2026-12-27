@@ -12,7 +12,8 @@ export type AnswerStatus = 'respondido' | 'por_confirmar' | 'no_se_obtuvo' | 'no
 export interface Member { id: string; name: string; discipline: string; role: string; actions: string; contribution: string; signs: boolean; status: 'confirmado' | 'pendiente' }
 export interface Fragment { id: string; text: string; kind: 'voz' | 'escrito' | 'audio'; state: 'ok' | 'subiendo' | 'error'; error?: string }
 export interface QA { q: string; a: string; status: AnswerStatus }
-export interface Annex { id: string; caption: string; date: string; action: string; type: 'foto' | 'documento'; dataUrl: string }
+export interface Annex { id: string; caption: string; date: string; action: string; type: 'foto'; size: number }
+export interface Savry { responsable: string; fecha: string; version: string; validado: boolean }
 export interface Case { id: string; alias: string; expediente: string }
 export interface PendingItem { text: string; done: boolean }
 
@@ -21,6 +22,8 @@ export interface Report {
   me: { name: string; discipline: string }; team: Member[]; informants: string[];
   fragments: Fragment[]; asked: boolean; answers: QA[];
   number: string; sections: SectionOut[] | null; pending: PendingItem[]; annexes: Annex[];
-  status: Status; updatedAt: number; demo: boolean;
+  savry: Savry; status: Status; updatedAt: number; demo: boolean;
+  /** Revisión en el servidor (0 = aún no guardado). No viaja dentro de `data`. */
+  rev: number;
 }
-export interface Store { cases: Case[]; reports: Report[] }
+export interface Store { cases: Case[]; reports: Report[]; dirty?: string[] }

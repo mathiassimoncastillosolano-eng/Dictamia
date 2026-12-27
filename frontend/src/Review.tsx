@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import { downloadWord } from './exportWord';
 import { mergePending, transition, uid, unresolved } from './model';
@@ -7,7 +7,18 @@ import type { Annex, Case, Report, SectionOut, Template } from './types';
 
 const MAX_IMG = 4 * 1024 * 1024;
 
-export function Review({ report, template, caseData, onChange, onBack }: { report: Report; template: Template; caseData: Case | undefined; onChange: (r: Report) => void; onBack: () => void }) {
+function AnnexImage({ rid, a }: { rid: string; a: Annex }) {
+  const [url, setUrl] = useState('');
+  useEffect(() => {
+    let live = true, made = '';
+    api.annexBlob(rid, a.id).then(b => { if (live) { made = URL.createObjectURL(b); setUrl(made); } }).catch(() => undefined);
+    return () => { live = false; if (made) URL.revokeObjectURL(made); };
+  }, [rid, a.id]);
+  return url ? <img src={url} alt={a.caption} style={{ maxHeight: 140, objectFit: 'contain' }} /> : <p role="status">Cargando foto…</p>;
+}
+
+export function Review({ report, template, caseData, onChange, onBack, onDelete, ensureSaved }: { report: Report; template: Template; caseData: Case | undefined; onChange: (r: Report) => void; onBack: () => void; onDelete: () => void; ensureSaved: () => Promise<void> }) {
+  const [askDelete, setAskDelete] = useState(false);
   const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
@@ -28,14 +39,18 @@ export function Review({ report, template, caseData, onChange, onBack }: { repor
     setBusy('');
   };
 
-  const addAnnexes = (files: FileList | null) => {
-    [...(files ?? [])].forEach(f => {
-      if (!/^image\/(png|jpeg)$/.test(f.type)) { setMsg('Solo se admiten fotos PNG o JPG.'); return; }
-      if (f.size > MAX_IMG) { setMsg('La foto supera 4 MB.'); return; }
-      const rd = new FileReader();
-      rd.onload = () => commit(r => ({ ...r, annexes: [...r.annexes, { id: uid(), caption: f.name.replace(/\.\w+$/, ''), date: '', action: '', type: 'foto', dataUrl: rd.result as string }] }));
-      rd.readAsDataURL(f);
-    });
+  const addAnnexes = async (files: FileList | null) => {
+    for (const f of [...(files ?? [])]) {
+      if (!/^image\/(png|jpeg)$/.test(f.type)) { setMsg('Solo se admiten fotos PNG o JPG.'); continue; }
+      if (f.size > MAX_IMG) { setMsg('La foto supera 4 MB.'); continue; }
+      const id = uid();
+      try {
+        await ensureSaved();                                   // el informe debe existir en el servidor antes de recibir anexos
+        await api.putAnnex(ref.current.id, id, f);
+        commit(r => ({ ...r, annexes: [...r.annexes, { id, caption: f.name.replace(/\.\w+$/, ''), date: '', action: '', type: 'foto', size: f.size }] }));
+        setMsg('');
+      } catch (e) { setMsg(e instanceof Error ? e.message : 'No se pudo subir la foto.'); }
+    }
   };
   const setAnnex = (id: string, p: Partial<Annex>) => commit(r => ({ ...r, annexes: r.annexes.map(a => a.id === id ? { ...a, ...p } : a) }));
   const move = (i: number, d: number) => commit(r => { const a = [...r.annexes]; [a[i], a[i + d]] = [a[i + d], a[i]]; return { ...r, annexes: a }; });
@@ -53,6 +68,18 @@ export function Review({ report, template, caseData, onChange, onBack }: { repor
         {left.length > 0 && <ul className="list-disc pl-5">{left.map(l => <li key={l}>{l}</li>)}</ul>}
         {report.pending.map((p, i) => <label key={p.text}><input type="checkbox" checked={p.done} onChange={e => commit(r => ({ ...r, pending: r.pending.map((x, j) => j === i ? { ...x, done: e.target.checked } : x) }))} /> {p.text}</label>)}
       </div>
+
+      {template.id === 'infraccion-con-savry' && <fieldset className="drop !items-stretch !text-left">
+        <legend className="text-2xl">Registro SAVRY</legend>
+        <p>Dictamia no puntúa ni aplica el SAVRY. Escribe aquí solo los registros ya validados por la profesional que aplicó el instrumento.</p>
+        <label htmlFor="sv-r" className="font-bold">Profesional que aplicó el instrumento</label>
+        <input id="sv-r" className="field" value={report.savry.responsable} onChange={e => commit(r => ({ ...r, savry: { ...r.savry, responsable: e.target.value } }))} />
+        <label htmlFor="sv-f" className="font-bold">Fecha de aplicación</label>
+        <input id="sv-f" className="field" value={report.savry.fecha} onChange={e => commit(r => ({ ...r, savry: { ...r.savry, fecha: e.target.value } }))} />
+        <label htmlFor="sv-v" className="font-bold">Versión del instrumento</label>
+        <input id="sv-v" className="field" value={report.savry.version} onChange={e => commit(r => ({ ...r, savry: { ...r.savry, version: e.target.value } }))} />
+        <label><input type="checkbox" disabled={!report.savry.responsable.trim()} checked={report.savry.validado} onChange={e => commit(r => ({ ...r, savry: { ...r.savry, validado: e.target.checked } }))} /> Estos registros están validados por la profesional responsable</label>
+      </fieldset>}
 
       {template.sections.map(sec => {
         const o = report.sections?.find(s => s.id === sec.id);
@@ -85,12 +112,12 @@ export function Review({ report, template, caseData, onChange, onBack }: { repor
         {report.annexes.map((a, i) => (
           <div key={a.id} className="flex flex-col gap-2 border border-white/20 rounded-2xl p-3">
             <b>Anexo {i + 1}</b>
-            {a.dataUrl && <img src={a.dataUrl} alt={a.caption} style={{ maxHeight: 140, objectFit: 'contain' }} />}
+            <AnnexImage rid={report.id} a={a} />
             <input className="field" aria-label={`Leyenda del anexo ${i + 1}`} placeholder="Leyenda" value={a.caption} onChange={e => setAnnex(a.id, { caption: e.target.value })} />
             <input className="field" aria-label={`Fecha del anexo ${i + 1}`} placeholder="Fecha" value={a.date} onChange={e => setAnnex(a.id, { date: e.target.value })} />
             <input className="field" aria-label={`Diligencia del anexo ${i + 1}`} placeholder="Diligencia asociada" value={a.action} onChange={e => setAnnex(a.id, { action: e.target.value })} />
             <div className="flex gap-2"><button disabled={i === 0} onClick={() => move(i, -1)}>Subir</button><button disabled={i === report.annexes.length - 1} onClick={() => move(i, 1)}>Bajar</button>
-              <button onClick={() => commit(r => ({ ...r, annexes: r.annexes.filter(x => x.id !== a.id) }))}>Quitar</button></div>
+              <button onClick={() => { commit(r => ({ ...r, annexes: r.annexes.filter(x => x.id !== a.id) })); void api.deleteAnnex(report.id, a.id).catch(() => undefined); }}>Quitar</button></div>
           </div>
         ))}
       </section>}
@@ -98,10 +125,13 @@ export function Review({ report, template, caseData, onChange, onBack }: { repor
       <p role="alert" className="min-h-6">{msg}</p>
       <div className="flex gap-3 flex-wrap">
         <button onClick={onBack}>Volver</button>
-        <button onClick={() => downloadWord(template, report, true)}>Descargar borrador</button>
+        {askDelete
+          ? <span role="alertdialog">Se borrarán el informe, sus versiones y sus anexos del servidor. <button className="pri" onClick={onDelete}>Sí, eliminar</button> <button onClick={() => setAskDelete(false)}>Cancelar</button></span>
+          : <button onClick={() => setAskDelete(true)}>Eliminar informe</button>}
+        <button onClick={() => downloadWord(template, report, true, id => api.annexBlob(report.id, id))}>Descargar borrador</button>
         {report.status !== 'revisado'
           ? <button className="pri" disabled={left.length > 0} onClick={() => onChange(transition(report, 'revisado'))}>Marcar como revisado</button>
-          : <button className="pri" onClick={() => downloadWord(template, report, false)}>Descargar final</button>}
+          : <button className="pri" onClick={() => downloadWord(template, report, false, id => api.annexBlob(report.id, id))}>Descargar final</button>}
       </div>
     </div>
   );

@@ -98,10 +98,8 @@ func normalize(t *Template, raw rawDraft, only map[string]bool, facts map[string
 			byID[s.ID] = i
 		}
 	}
-	savry := false
-	for k := range facts {
-		savry = savry || strings.HasPrefix(k, "savry.")
-	}
+	// Solo cuenta como validado el registro que la profesional confirmó y firmó con su nombre.
+	savry := facts["savry.validado"] == "sí" && strings.TrimSpace(facts["savry.responsable"]) != ""
 	out := DraftOut{Template: t.ID, Version: t.Version, Sections: []SectionOut{}, Pending: []string{}}
 	for _, p := range raw.Pending {
 		if len(out.Pending) < 30 && strings.TrimSpace(p) != "" {
