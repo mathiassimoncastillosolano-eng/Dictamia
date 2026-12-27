@@ -1,0 +1,6119 @@
+[
+ {
+  "id": "regimen-visitas-evaluacion",
+  "version": "1.0",
+  "number": 1,
+  "aliases": [
+   "visitas",
+   "tenencia compartida",
+   "evaluación de visitas",
+   "rdv"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "I. Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe. Identifica el expediente, el juzgado, la materia y las partes según la carátula.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]",
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]",
+       "Especialista legal",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]",
+       "Parte demandante",
+       "[Completar]"
+      ],
+      [
+       "Parte demandada",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "especialista_legal",
+       "label": "Especialista legal"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "parte_demandante",
+       "label": "Parte demandante"
+      },
+      {
+       "key": "parte_demandada",
+       "label": "Parte demandada"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "II. Consentimiento informado",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-la-persona-evaluada",
+    "title": "III. Identificación de la persona evaluada",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe. En la referencia se evalúa a la parte demandada. Usa el rol verificado en este expediente.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Estado civil",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Nacionalidad",
+       "[Completar]",
+       "Religión",
+       "[Completar]"
+      ],
+      [
+       "Fecha de entrevista y visita",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "IV. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Indica qué pidió el juzgado, mediante qué actuación y a quién debía evaluarse.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "V. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares",
+    "title": "VI. Antecedentes sociofamiliares",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "historia-de-vida-familiar",
+    "title": "6.1. Historia de vida familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Relata cronológicamente los antecedentes de cuidado, convivencia y cambios pertinentes. Identifica sus fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-de-otros-procesos",
+    "title": "6.2. Antecedentes de otros procesos",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica procesos o medidas relacionados, indicando tipo, estado y fuente. Registra la ausencia solo si fue confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "6.3. Composición familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Apellidos y nombres",
+      "Edad",
+      "Parentesco",
+      "Estudios",
+      "Ocupación"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-familiar",
+    "title": "6.4. Situación familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe convivencia, cuidado, relación entre las partes y contacto con los menores, indicando quién aportó cada versión.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "6.5. Situación socioeconómica",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-vivienda",
+    "title": "6.6. Situación de vivienda",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe hogar, características de la vivienda, servicios y condiciones pertinentes. Distingue observación y declaración.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-salud",
+    "title": "6.7. Situación de salud",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incluye lo observado, lo referido y lo documentado que resulte pertinente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-educacion",
+    "title": "6.8. Situación de educación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-la-persona-evaluada",
+    "title": "6.9. Situación actual de la persona evaluada",
+    "level": 2,
+    "kind": "section",
+    "hint": "Expón disponibilidad, contacto, interrupciones y condiciones de encuentro. Distingue lo dispuesto, lo practicado y lo propuesto.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo",
+    "title": "Factores de riesgo",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra los factores identificados por la profesional y el hecho o fuente que sustenta cada uno.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion",
+    "title": "Factores de protección",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra recursos y factores de protección constatados o referidos, con su fuente y estado actual.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "interculturalidad",
+    "title": "6.10. Interculturalidad",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe idioma, contexto cultural o prácticas relevantes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "metodologia",
+    "title": "VII. Metodología",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra método, técnicas e instrumentos empleados, precisando alcance y fuentes verificadas.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Método",
+       "[Completar]"
+      ],
+      [
+       "Técnicas",
+       "[Completar]"
+      ],
+      [
+       "Instrumentos",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "metodo",
+       "label": "Método"
+      },
+      {
+       "key": "tecnicas",
+       "label": "Técnicas"
+      },
+      {
+       "key": "instrumentos",
+       "label": "Instrumentos"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "VIII. Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Sintetiza la apreciación social sobre el entorno evaluado, el cuidado y las condiciones de contacto.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar y económico N.º [número de informe]",
+  "name": "Régimen de visitas · Evaluación sociofamiliar"
+ },
+ {
+  "id": "variacion-tenencia-evaluacion",
+  "version": "1.0",
+  "number": 2,
+  "aliases": [
+   "cambio de tenencia",
+   "variar tenencia",
+   "vt"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "I. Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]",
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]",
+       "Especialista legal",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]",
+       "Parte demandante",
+       "[Completar]"
+      ],
+      [
+       "Parte demandada",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "especialista_legal",
+       "label": "Especialista legal"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "parte_demandante",
+       "label": "Parte demandante"
+      },
+      {
+       "key": "parte_demandada",
+       "label": "Parte demandada"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "II. Consentimiento informado",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-la-persona-evaluada",
+    "title": "III. Identificación de la persona evaluada",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe. La referencia identifica a la parte demandada. Toma el rol de la carátula del caso que se está redactando.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Estado civil",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Nacionalidad",
+       "[Completar]",
+       "Religión",
+       "[Completar]"
+      ],
+      [
+       "Fecha de entrevista y visita",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "IV. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Indica qué cambio de cuidado o residencia es objeto del encargo y qué hogar o persona se debe evaluar.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "V. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares",
+    "title": "VI. Antecedentes sociofamiliares",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "historia-de-vida-familiar",
+    "title": "6.1. Historia de vida familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Por cada menor, describe quién lo cuidaba, quién lo cuida hoy, desde cuándo y cómo consta. Distingue cuidado de hecho, medida documentada y cambio solicitado.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-de-otros-procesos",
+    "title": "6.2. Antecedentes de otros procesos",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica procesos o medidas relacionados, indicando tipo, estado y fuente. Registra la ausencia solo si fue confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "6.3. Composición familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Apellidos y nombres",
+      "Edad",
+      "Parentesco",
+      "Estudios",
+      "Ocupación"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-familiar",
+    "title": "6.4. Situación familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe cuidado efectivo, convivencia, apoyo de terceros, contacto con el otro progenitor y rutinas en el hogar evaluado.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "6.5. Situación socioeconómica",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-vivienda",
+    "title": "6.6. Situación de vivienda",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe hogar, características de la vivienda, servicios y condiciones pertinentes. Distingue observación y declaración.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-salud",
+    "title": "6.7. Situación de salud",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incluye lo observado, lo referido y lo documentado que resulte pertinente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-educacion",
+    "title": "6.8. Situación de educación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-la-persona-evaluada",
+    "title": "6.9. Situación actual de la persona evaluada",
+    "level": 2,
+    "kind": "section",
+    "hint": "Expón la situación vigente y qué cambio pide cada parte, con fuente. Precisa qué se verificó en la visita.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo",
+    "title": "Factores de riesgo",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra los factores identificados por la profesional y el hecho o fuente que sustenta cada uno.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion",
+    "title": "Factores de protección",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra recursos y factores de protección constatados o referidos, con su fuente y estado actual.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "interculturalidad",
+    "title": "6.10. Interculturalidad",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe idioma, contexto cultural o prácticas relevantes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "metodologia",
+    "title": "VII. Metodología",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra método, técnicas e instrumentos empleados, precisando alcance y fuentes verificadas.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Método",
+       "[Completar]"
+      ],
+      [
+       "Técnicas",
+       "[Completar]"
+      ],
+      [
+       "Instrumentos",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "metodo",
+       "label": "Método"
+      },
+      {
+       "key": "tecnicas",
+       "label": "Técnicas"
+      },
+      {
+       "key": "instrumentos",
+       "label": "Instrumentos"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "VIII. Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Recoge la apreciación social confirmada sobre cuidado, entorno, estabilidad y redes del hogar evaluado.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar y económico N.º [número de informe]",
+  "name": "Variación de tenencia · Evaluación sociofamiliar"
+ },
+ {
+  "id": "tenencia-exhorto",
+  "version": "1.0",
+  "number": 3,
+  "aliases": [
+   "tenencia exhorto",
+   "exhorto tenencia"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "I. Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]",
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]",
+       "Especialista legal",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]",
+       "Parte demandante",
+       "[Completar]"
+      ],
+      [
+       "Parte demandada",
+       "[Completar]",
+       "Autoridad de origen",
+       "[Completar]"
+      ],
+      [
+       "Referencia del exhorto",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "especialista_legal",
+       "label": "Especialista legal"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "parte_demandante",
+       "label": "Parte demandante"
+      },
+      {
+       "key": "parte_demandada",
+       "label": "Parte demandada"
+      },
+      {
+       "key": "autoridad_de_origen",
+       "label": "Autoridad de origen"
+      },
+      {
+       "key": "referencia_del_exhorto",
+       "label": "Referencia del exhorto"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "II. Consentimiento informado",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-la-persona-evaluada",
+    "title": "III. Identificación de la persona evaluada",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe. La referencia identifica a la demandante. Confirma cuál es la persona designada en el exhorto antes de insertar sus datos.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Estado civil",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Nacionalidad",
+       "[Completar]",
+       "Religión",
+       "[Completar]"
+      ],
+      [
+       "Fecha de entrevista y visita",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "IV. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Identifica autoridad remitente y ejecutora, referencia, encargo exacto, domicilio y persona comprendida.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "V. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares",
+    "title": "VI. Antecedentes sociofamiliares",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "historia-de-vida-familiar",
+    "title": "6.1. Historia de vida familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Relata cronológicamente los antecedentes de cuidado, convivencia y cambios pertinentes. Identifica sus fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-de-otros-procesos",
+    "title": "6.2. Antecedentes de otros procesos",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica procesos o medidas relacionados, indicando tipo, estado y fuente. Registra la ausencia solo si fue confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "6.3. Composición familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Apellidos y nombres",
+      "Edad",
+      "Parentesco",
+      "Estudios u ocupación"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-familiar",
+    "title": "6.4. Situación familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe convivencia, cuidado efectivo y redes en el hogar evaluado. Señala qué personas o domicilios quedaron fuera del encargo.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "6.5. Situación socioeconómica",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-vivienda",
+    "title": "6.6. Situación de vivienda",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe hogar, características de la vivienda, servicios y condiciones pertinentes. Distingue observación y declaración.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-salud",
+    "title": "6.7. Situación de salud",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incluye lo observado, lo referido y lo documentado que resulte pertinente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-educacion",
+    "title": "6.8. Situación de educación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-la-persona-evaluada",
+    "title": "6.9. Situación actual de la persona evaluada",
+    "level": 2,
+    "kind": "section",
+    "hint": "Expón lo constatado o referido dentro del alcance del exhorto.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo",
+    "title": "Factores de riesgo",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra los factores identificados por la profesional y el hecho o fuente que sustenta cada uno.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion",
+    "title": "Factores de protección",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra recursos y factores de protección constatados o referidos, con su fuente y estado actual.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "metodologia",
+    "title": "VII. Metodología",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra método, técnicas e instrumentos empleados, precisando alcance y fuentes verificadas.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Método",
+       "[Completar]"
+      ],
+      [
+       "Técnicas",
+       "[Completar]"
+      ],
+      [
+       "Instrumentos",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "metodo",
+       "label": "Método"
+      },
+      {
+       "key": "tecnicas",
+       "label": "Técnicas"
+      },
+      {
+       "key": "instrumentos",
+       "label": "Instrumentos"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "VIII. Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Responde a los puntos sociales del exhorto y explicita qué no pudo verificarse.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "IX. Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexo",
+    "title": "Anexo",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar y económico N.º [número de informe]",
+  "name": "Tenencia · Evaluación por exhorto"
+ },
+ {
+  "id": "adopcion-evaluacion",
+  "version": "1.0",
+  "number": 4,
+  "aliases": [
+   "adopción",
+   "adopcion",
+   "menor adoptable"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "I. Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]",
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]",
+       "Especialista legal",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]",
+       "Parte demandante",
+       "[Completar]"
+      ],
+      [
+       "Parte demandada",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "especialista_legal",
+       "label": "Especialista legal"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "parte_demandante",
+       "label": "Parte demandante"
+      },
+      {
+       "key": "parte_demandada",
+       "label": "Parte demandada"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "II. Consentimiento informado",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-la-persona-demandante",
+    "title": "III. Identificación de la persona demandante",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Estado civil",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Nacionalidad",
+       "[Completar]",
+       "Religión",
+       "[Completar]"
+      ],
+      [
+       "Fecha de entrevista y visita",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "IV. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Especifica la evaluación sociofamiliar solicitada y quién fue evaluado.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "V. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares",
+    "title": "VI. Antecedentes sociofamiliares",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "historia-de-vida-familiar",
+    "title": "6.1. Historia de vida familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe la historia familiar y la cronología de convivencia y cuidados. Identifica la fuente de los datos sobre la familia de origen.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-de-otros-procesos",
+    "title": "6.2. Antecedentes de otros procesos",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica procesos o medidas relacionados, indicando tipo, estado y fuente. Registra la ausencia solo si fue confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "6.3. Composición familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Apellidos y nombres",
+      "Edad",
+      "Parentesco",
+      "Ocupación",
+      "Estudios"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-familiar",
+    "title": "6.4. Situación familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe integración, vínculo observado, distribución del cuidado, contactos que consten y red de respaldo.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "6.5. Situación socioeconómica",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-vivienda",
+    "title": "6.6. Situación de vivienda",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe hogar, características de la vivienda, servicios y condiciones pertinentes. Distingue observación y declaración.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-salud",
+    "title": "6.7. Situación de salud",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incluye lo observado, lo referido y lo documentado que resulte pertinente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-educacion",
+    "title": "6.8. Situación de educación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-recreacion",
+    "title": "6.9. Situación de recreación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe actividades, espacios y participantes observados o referidos, cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-la-persona-demandant",
+    "title": "6.10. Situación actual de la persona demandante",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge la motivación declarada, acciones de cuidado y expectativas sin inferir intenciones.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "interculturalidad",
+    "title": "6.11. Interculturalidad",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe idioma, contexto cultural o prácticas relevantes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "metodologia",
+    "title": "VII. Metodología",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra método, técnicas e instrumentos empleados, precisando alcance y fuentes verificadas.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Método",
+       "[Completar]"
+      ],
+      [
+       "Técnicas",
+       "[Completar]"
+      ],
+      [
+       "Instrumentos",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "metodo",
+       "label": "Método"
+      },
+      {
+       "key": "tecnicas",
+       "label": "Técnicas"
+      },
+      {
+       "key": "instrumentos",
+       "label": "Instrumentos"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "resumen-y-analisis-social",
+    "title": "VIII. Resumen y análisis social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Integra los hallazgos confirmados sobre cuidado, condiciones de vida, convivencia, vínculos y redes. Conserva las limitaciones de la evaluación.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten. Incluye solo los anexos del informe. El cuestionario de preparación para audiencia del ejemplo queda fuera.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar y económico N.º [número de informe]",
+  "name": "Adopción · Evaluación sociofamiliar"
+ },
+ {
+  "id": "suspension-patria-potestad",
+  "version": "1.0",
+  "number": 5,
+  "aliases": [
+   "patria potestad",
+   "suspensión",
+   "ppp"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "I. Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]",
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]",
+       "Especialista legal",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]",
+       "Parte demandante",
+       "[Completar]"
+      ],
+      [
+       "Parte demandada",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "especialista_legal",
+       "label": "Especialista legal"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "parte_demandante",
+       "label": "Parte demandante"
+      },
+      {
+       "key": "parte_demandada",
+       "label": "Parte demandada"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "II. Consentimiento informado",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-la-persona-demandante",
+    "title": "III. Identificación de la persona demandante",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Estado civil",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Nacionalidad",
+       "[Completar]",
+       "Religión",
+       "[Completar]"
+      ],
+      [
+       "Fecha de entrevista y visita",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "IV. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Expón el encargo del juzgado y qué persona o domicilio se evaluó.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "V. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares",
+    "title": "VI. Antecedentes sociofamiliares",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "historia-de-vida-familiar",
+    "title": "6.1. Historia de vida familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Presenta antecedentes del cuidado, convivencia y hechos pertinentes con fecha o periodo y fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-de-otros-procesos",
+    "title": "6.2. Antecedentes de otros procesos",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica procesos o medidas relacionados, indicando tipo, estado y fuente. Registra la ausencia solo si fue confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "6.3. Composición familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Apellidos y nombres",
+      "Edad",
+      "Parentesco",
+      "Estudios",
+      "Ocupación"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-familiar",
+    "title": "6.4. Situación familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe cuidadores, contacto, responsabilidades, aportes y redes actuales. Identifica las versiones obtenidas.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "6.5. Situación socioeconómica",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-vivienda",
+    "title": "6.6. Situación de vivienda",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe hogar, características de la vivienda, servicios y condiciones pertinentes. Distingue observación y declaración.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-salud",
+    "title": "6.7. Situación de salud",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incluye lo observado, lo referido y lo documentado que resulte pertinente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-educacion",
+    "title": "6.8. Situación de educación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-la-persona-demandant",
+    "title": "6.9. Situación actual de la persona demandante",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge la situación de la persona evaluada y de los menores, indicando límites y personas no entrevistadas.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "interculturalidad",
+    "title": "6.10. Interculturalidad",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe idioma, contexto cultural o prácticas relevantes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "metodologia",
+    "title": "VII. Metodología",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra método, técnicas e instrumentos empleados, precisando alcance y fuentes verificadas.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Método",
+       "[Completar]"
+      ],
+      [
+       "Técnicas",
+       "[Completar]"
+      ],
+      [
+       "Instrumentos",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "metodo",
+       "label": "Método"
+      },
+      {
+       "key": "tecnicas",
+       "label": "Técnicas"
+      },
+      {
+       "key": "instrumentos",
+       "label": "Instrumentos"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "resumen-y-analisis-social",
+    "title": "VIII. Resumen y análisis social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Integra la apreciación profesional del entorno evaluado y los hechos que la sustentan.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar y económico N.º [número de informe]",
+  "name": "Suspensión de patria potestad · Evaluación sociofamiliar"
+ },
+ {
+  "id": "disposicion-bienes-menores",
+  "version": "1.0",
+  "number": 6,
+  "aliases": [
+   "bienes",
+   "menores bienes",
+   "venta de inmueble",
+   "disposición de bienes"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "I. Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]"
+      ],
+      [
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]"
+      ],
+      [
+       "Especialista legal",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "especialista_legal",
+       "label": "Especialista legal"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "II. Consentimiento informado",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-la-persona-solicitante",
+    "title": "III. Identificación de la persona solicitante",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Estado civil",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Nacionalidad",
+       "[Completar]",
+       "Religión",
+       "[Completar]"
+      ],
+      [
+       "Fecha de entrevista y visita",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-los-menores",
+    "title": "IV. Identificación de los menores",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe. Repite la ficha por cada menor. Mantén separadas sus necesidades y su información patrimonial.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Domicilio",
+       "[Completar]"
+      ],
+      [
+       "Teléfono",
+       "[Completar]",
+       "Nacionalidad",
+       "[Completar]"
+      ],
+      [
+       "Religión",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "V. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Precisa qué bien, derecho o fondos están involucrados, qué solicita la parte y qué corresponde evaluar.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "VI. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "Composición familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Apellidos y nombres",
+      "Edad",
+      "Parentesco",
+      "Estudios",
+      "Ocupación"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-los-menores",
+    "title": "VII. Situación actual de los menores",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe por menor cuidado, salud, escolaridad, necesidades actuales y apoyos.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-familiar",
+    "title": "VIII. Situación familiar",
+    "level": 1,
+    "kind": "section",
+    "hint": "Expón la dinámica de cuidado, convivencia y redes de apoyo del hogar.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "IX. Situación socioeconómica",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra ingresos, gastos, montos y monedas con su fuente. Distingue saldo total, participación por menor y destino propuesto.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "analisis-y-valoracion-social",
+    "title": "X. Análisis y valoración social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Vincula necesidades verificadas con el destino declarado de los bienes. Explicita la documentación disponible y las inconsistencias pendientes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo-identificados",
+    "title": "Factores de riesgo identificados",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra los factores identificados por la profesional y el hecho o fuente que sustenta cada uno.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion-identificados",
+    "title": "Factores de protección identificados",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra recursos y factores de protección constatados o referidos, con su fuente y estado actual.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "metodologia",
+    "title": "XI. Metodología",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra método, técnicas e instrumentos empleados, precisando alcance y fuentes verificadas.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Método",
+       "[Completar]"
+      ],
+      [
+       "Técnicas",
+       "[Completar]"
+      ],
+      [
+       "Instrumentos",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "metodo",
+       "label": "Método"
+      },
+      {
+       "key": "tecnicas",
+       "label": "Técnicas"
+      },
+      {
+       "key": "instrumentos",
+       "label": "Instrumentos"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "XII. Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Sintetiza la valoración social confirmada de las necesidades y el destino propuesto.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "XIII. Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar y económico N.º [número de informe]",
+  "name": "Autorización para disponer de bienes de menores · Evaluación sociofamiliar"
+ },
+ {
+  "id": "conciliacion-variacion-tenencia",
+  "version": "1.0",
+  "number": 7,
+  "aliases": [
+   "acuerdo tenencia",
+   "conciliar tenencia"
+  ],
+  "sections": [
+   {
+    "id": "encabezado",
+    "title": "Encabezado",
+    "level": 0,
+    "kind": "block",
+    "hint": "Completa A, De, Asunto, Fecha y Ref. con los datos del encargo y los emisores confirmados.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "A",
+       "[Completar]"
+      ],
+      [
+       "De",
+       "[Completar]"
+      ],
+      [
+       "Asunto",
+       "[Completar]"
+      ],
+      [
+       "Fecha",
+       "[Completar]"
+      ],
+      [
+       "Ref.",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "a",
+       "label": "A"
+      },
+      {
+       "key": "de",
+       "label": "De"
+      },
+      {
+       "key": "asunto",
+       "label": "Asunto"
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha"
+      },
+      {
+       "key": "ref",
+       "label": "Ref."
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "parrafo-introductorio",
+    "title": "Párrafo introductorio",
+    "level": 0,
+    "kind": "block",
+    "hint": "Inicia el cuerpo indicando cómo se realizó la intervención, quiénes participaron, qué se comunicó al juzgado y cómo se confirmó la voluntad de las partes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "acuerdo-de-externamiento-y-comunicacion",
+    "title": "Acuerdo de externamiento y comunicación",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra los compromisos expresos, la vigencia y a quién se aplican. Incorpora un cambio de cuidado o residencia únicamente si fue pactado y confirmado.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "externamiento-presencial",
+    "title": "Externamiento presencial",
+    "level": 2,
+    "kind": "section",
+    "hint": "Indica jornada, horario, frecuencia, lugar, responsable de recogida y retorno pactados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "llamadas-telefonicas",
+    "title": "Llamadas telefónicas",
+    "level": 2,
+    "kind": "section",
+    "hint": "Consigna frecuencia, horarios y modalidad de comunicación acordados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "vacaciones",
+    "title": "Vacaciones",
+    "level": 2,
+    "kind": "section",
+    "hint": "Indica periodos, reglas o excepciones pactadas.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "navidad-y-ano-nuevo",
+    "title": "Navidad y Año Nuevo",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica años, fechas, horas y alternancia acordados si constan.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cumpleanos-del-menor",
+    "title": "Cumpleaños del menor",
+    "level": 2,
+    "kind": "section",
+    "hint": "Indica horarios, organización y reglas confirmadas.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "dia-del-padre-dia-de-la-madre-y-otras-fe",
+    "title": "Día del Padre, Día de la Madre y otras fechas especiales",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge las fechas especiales que las partes hayan pactado.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cumplimiento-y-compromisos-complementari",
+    "title": "Cumplimiento y compromisos complementarios",
+    "level": 2,
+    "kind": "section",
+    "hint": "Redacta solo lo aceptado y señala en la revisión lo que quedó como propuesta. Incluye obligaciones complementarias solo si constan.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sobre conciliación N.º [número de informe]",
+  "name": "Conciliación · Variación de tenencia"
+ },
+ {
+  "id": "conciliacion-regimen-visitas",
+  "version": "1.0",
+  "number": 8,
+  "aliases": [
+   "acuerdo visitas",
+   "conciliar visitas"
+  ],
+  "sections": [
+   {
+    "id": "encabezado",
+    "title": "Encabezado",
+    "level": 0,
+    "kind": "block",
+    "hint": "Completa A, De, Asunto, Fecha y Ref. con los datos del encargo y los emisores confirmados.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "A",
+       "[Completar]"
+      ],
+      [
+       "De",
+       "[Completar]"
+      ],
+      [
+       "Asunto",
+       "[Completar]"
+      ],
+      [
+       "Fecha",
+       "[Completar]"
+      ],
+      [
+       "Ref.",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "a",
+       "label": "A"
+      },
+      {
+       "key": "de",
+       "label": "De"
+      },
+      {
+       "key": "asunto",
+       "label": "Asunto"
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha"
+      },
+      {
+       "key": "ref",
+       "label": "Ref."
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "entrevista-y-voluntad-conciliatoria",
+    "title": "Entrevista y voluntad conciliatoria",
+    "level": 1,
+    "kind": "section",
+    "hint": "Identifica fecha, modalidad, participantes, objeto y voluntad expresada por cada parte.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "acuerdos-adoptados",
+    "title": "Acuerdos adoptados",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "regimen-de-visitas",
+    "title": "Régimen de visitas",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe días, horas, frecuencia, lugar, contacto y personas responsables de entrega y retorno conforme al acuerdo.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "vacaciones-de-fin-de-ano",
+    "title": "Vacaciones de fin de año",
+    "level": 2,
+    "kind": "section",
+    "hint": "Expón los periodos y la regla aplicable durante vacaciones si se acordó.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "navidad-y-ano-nuevo",
+    "title": "Navidad y Año Nuevo",
+    "level": 2,
+    "kind": "section",
+    "hint": "Define alternancia, horario o condición si las partes lo confirmaron.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cumpleanos-del-menor",
+    "title": "Cumpleaños del menor",
+    "level": 2,
+    "kind": "section",
+    "hint": "Indica la regla pactada para esa fecha, si consta.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "dia-del-padre-dia-de-la-madre-y-otras-fe",
+    "title": "Día del Padre, Día de la Madre y otras fechas especiales",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge únicamente las fechas y condiciones aceptadas.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cumplimiento-obligatorio-y-coordinacion",
+    "title": "Cumplimiento obligatorio y coordinación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Consigna compromisos, avisos e imprevistos conforme al acuerdo. Si hay incompatibilidad, pide aclaración antes de redactar la cláusula final.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "datos-de-contacto",
+    "title": "Datos de contacto",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Parte",
+       "[Completar]"
+      ],
+      [
+       "Dato de contacto",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "parte",
+       "label": "Parte"
+      },
+      {
+       "key": "dato_de_contacto",
+       "label": "Dato de contacto"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sobre acuerdo conciliatorio N.º [número de informe]",
+  "name": "Conciliación · Régimen de visitas"
+ },
+ {
+  "id": "regimen-visitas-razon",
+  "version": "1.0",
+  "number": 9,
+  "aliases": [
+   "razón",
+   "razon",
+   "constancia de visita",
+   "informe breve"
+  ],
+  "sections": [
+   {
+    "id": "encabezado",
+    "title": "Encabezado",
+    "level": 0,
+    "kind": "block",
+    "hint": "Completa A, De, Asunto, Fecha y Ref. con los datos del encargo y los emisores confirmados.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "A",
+       "[Completar]"
+      ],
+      [
+       "De",
+       "[Completar]"
+      ],
+      [
+       "Asunto",
+       "[Completar]"
+      ],
+      [
+       "Fecha",
+       "[Completar]"
+      ],
+      [
+       "Ref.",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "a",
+       "label": "A"
+      },
+      {
+       "key": "de",
+       "label": "De"
+      },
+      {
+       "key": "asunto",
+       "label": "Asunto"
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha"
+      },
+      {
+       "key": "ref",
+       "label": "Ref."
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cuerpo-de-la-razon",
+    "title": "Cuerpo de la razón",
+    "level": 0,
+    "kind": "block",
+    "hint": "Escribe párrafos breves, en orden cronológico. Precisa encargo, fecha, hora, medio, personas contactadas, resultado o inasistencia y nueva cita si fue comunicada. La estructura del informe final es un cuerpo comunicado al destinatario.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado. Incluye copia o archivo cuando corresponda al circuito institucional.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexo",
+    "title": "Anexo",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten. Adjunta la constancia de citación o comunicación, si existe. Indica fecha, medio y qué actuación respalda.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Razón de informe N.º [número de informe]",
+  "name": "Régimen de visitas · Razón de informe"
+ },
+ {
+  "id": "seguimiento-caso",
+  "version": "1.0",
+  "number": 10,
+  "aliases": [
+   "seguimiento",
+   "anexos",
+   "fotos",
+   "monitoreo"
+  ],
+  "sections": [
+   {
+    "id": "encabezado",
+    "title": "Encabezado",
+    "level": 0,
+    "kind": "block",
+    "hint": "Completa A, De, Asunto, Fecha y Ref. con los datos del encargo y los emisores confirmados.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "A",
+       "[Completar]"
+      ],
+      [
+       "De",
+       "[Completar]"
+      ],
+      [
+       "Asunto",
+       "[Completar]"
+      ],
+      [
+       "Fecha",
+       "[Completar]"
+      ],
+      [
+       "Ref.",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "a",
+       "label": "A"
+      },
+      {
+       "key": "de",
+       "label": "De"
+      },
+      {
+       "key": "asunto",
+       "label": "Asunto"
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha"
+      },
+      {
+       "key": "ref",
+       "label": "Ref."
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cuerpo-del-seguimiento",
+    "title": "Cuerpo del seguimiento",
+    "level": 0,
+    "kind": "block",
+    "hint": "Abre con la referencia de la actuación previa y el objeto. Redacta cronológicamente visitas, contactos, resultados y cambios. Atribuye lo observado y referido, especifica qué se verificó y distingue el estado de cada persona o punto seguido.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Sintetiza cambios y condiciones actuales verificados, así como límites del seguimiento.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten. Ordena fotos y documentos con leyenda y fecha. Vincula cada uno con la diligencia que respalda.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe de seguimiento N.º [número de informe]",
+  "name": "Seguimiento de caso · Informe con anexos fotográficos"
+ },
+ {
+  "id": "infraccion-sin-savry",
+  "version": "1.0",
+  "number": 11,
+  "aliases": [
+   "infractor",
+   "adolescente infractor",
+   "informe social"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "I. Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]",
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]",
+       "Especialista legal",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]",
+       "Persona adolescente",
+       "[Completar]"
+      ],
+      [
+       "Condición procesal",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "especialista_legal",
+       "label": "Especialista legal"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "persona_adolescente",
+       "label": "Persona adolescente"
+      },
+      {
+       "key": "condicion_procesal",
+       "label": "Condición procesal"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "II. Consentimiento informado",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "identificacion-de-la-persona-adolescente",
+    "title": "III. Identificación de la persona adolescente",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe. Usa la denominación compatible con la condición procesal verificada.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Estado civil",
+       "[Completar]",
+       "Domicilio",
+       "[Completar]"
+      ],
+      [
+       "Teléfono",
+       "[Completar]",
+       "Nacionalidad",
+       "[Completar]"
+      ],
+      [
+       "Religión",
+       "[Completar]",
+       "Fecha de entrevista y visita",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "IV. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe el encargo social y su alcance.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "V. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares",
+    "title": "VI. Antecedentes sociofamiliares",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "historia-de-vida-familiar",
+    "title": "6.1. Historia de vida familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Relata cronológicamente los antecedentes de cuidado, convivencia y cambios pertinentes. Identifica sus fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-de-otros-procesos",
+    "title": "6.2. Antecedentes de otros procesos",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica procesos o medidas relacionados, indicando tipo, estado y fuente. Registra la ausencia solo si fue confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "6.3. Composición familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Apellidos y nombres",
+      "Edad",
+      "Parentesco",
+      "Ocupación",
+      "Estudios"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-familiar",
+    "title": "6.4. Situación familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Expón convivencia, cuidados, redes y relaciones pertinentes de la persona adolescente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "6.5. Situación socioeconómica",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-vivienda",
+    "title": "6.6. Situación de vivienda",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe hogar, características de la vivienda, servicios y condiciones pertinentes. Distingue observación y declaración.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-salud",
+    "title": "6.7. Situación de salud",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incluye lo observado, lo referido y lo documentado que resulte pertinente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-educacion",
+    "title": "6.8. Situación de educación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "uso-de-sustancias-y-alcohol",
+    "title": "6.9. Uso de sustancias y alcohol",
+    "level": 2,
+    "kind": "section",
+    "hint": "Atribuye consumo, ausencia referida o dato pendiente. Usa únicamente información pertinente al encargo.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "trabajo",
+    "title": "6.10. Trabajo",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra ocupación y condiciones referidas o constatadas que sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "planes-y-o-proyecto-de-vida",
+    "title": "6.11. Planes y/o proyecto de vida",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge planes expresados por la persona adolescente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-la-persona-adolescen",
+    "title": "6.12. Situación actual de la persona adolescente",
+    "level": 2,
+    "kind": "section",
+    "hint": "Presenta la situación social actual con fuente, fecha o periodo y grado de certeza.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo",
+    "title": "Factores de riesgo",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra los factores identificados por la profesional y el hecho o fuente que sustenta cada uno.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion",
+    "title": "Factores de protección",
+    "level": 3,
+    "kind": "section",
+    "hint": "Registra recursos y factores de protección constatados o referidos, con su fuente y estado actual.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "interculturalidad",
+    "title": "6.13. Interculturalidad",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe idioma, contexto cultural o prácticas relevantes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "metodologia",
+    "title": "VII. Metodología",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra método, técnicas e instrumentos empleados, precisando alcance y fuentes verificadas.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Método",
+       "[Completar]"
+      ],
+      [
+       "Técnicas",
+       "[Completar]"
+      ],
+      [
+       "Instrumentos",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "metodo",
+       "label": "Método"
+      },
+      {
+       "key": "tecnicas",
+       "label": "Técnicas"
+      },
+      {
+       "key": "instrumentos",
+       "label": "Instrumentos"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "VIII. Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Recoge las conclusiones sociofamiliares aportadas por la profesional.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar y económico N.º [número de informe]",
+  "name": "Infracción · Informe social sin SAVRY"
+ },
+ {
+  "id": "infraccion-con-savry",
+  "version": "1.0",
+  "number": 12,
+  "aliases": [
+   "savry",
+   "riesgo adolescente"
+  ],
+  "sections": [
+   {
+    "id": "datos-generales",
+    "title": "Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Fecha de nacimiento",
+       "[Completar]"
+      ],
+      [
+       "DNI",
+       "[Completar]",
+       "Dominancia",
+       "[Completar]"
+      ],
+      [
+       "Estado civil",
+       "[Completar]",
+       "Sexo",
+       "[Completar]"
+      ],
+      [
+       "Grado de instrucción",
+       "[Completar]",
+       "Ocupación",
+       "[Completar]"
+      ],
+      [
+       "Número de hermanos",
+       "[Completar]",
+       "Expediente",
+       "[Completar]"
+      ],
+      [
+       "Materia",
+       "[Completar]",
+       "Referente",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Lugar de evaluación",
+       "[Completar]"
+      ],
+      [
+       "Fecha de evaluación",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "dni",
+       "label": "DNI"
+      },
+      {
+       "key": "dominancia",
+       "label": "Dominancia"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "sexo",
+       "label": "Sexo"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "numero_de_hermanos",
+       "label": "Número de hermanos"
+      },
+      {
+       "key": "expediente",
+       "label": "Expediente"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "referente",
+       "label": "Referente"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "lugar_de_evaluacion",
+       "label": "Lugar de evaluación"
+      },
+      {
+       "key": "fecha_de_evaluacion",
+       "label": "Fecha de evaluación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "derivacion",
+    "title": "Derivación",
+    "level": 1,
+    "kind": "section",
+    "hint": "Identifica orden, autoridad, motivo y fecha. Atribuye la conducta o situación descrita a su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "fuentes-de-informacion-consultadas",
+    "title": "Fuentes de información consultadas",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera entrevistas y documentos confirmados, con persona, fecha y referencia según corresponda.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "observacion-durante-la-evaluacion",
+    "title": "Observación durante la evaluación",
+    "level": 1,
+    "kind": "section",
+    "hint": "Presenta la observación validada por la persona que evaluó.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "resumen-de-antecedentes",
+    "title": "Resumen de antecedentes",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "dinamica-familiar",
+    "title": "Dinámica familiar",
+    "level": 2,
+    "kind": "section",
+    "hint": "Relata cronológicamente los antecedentes de cuidado, convivencia y cambios pertinentes. Identifica sus fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "educacion",
+    "title": "Educación",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "empleo",
+    "title": "Empleo",
+    "level": 2,
+    "kind": "section",
+    "hint": "Describe el empleo o la actividad informada, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "relaciones-interpersonales-y-de-pareja",
+    "title": "Relaciones interpersonales y de pareja",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra ambas dimensiones por separado cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "problemas-medicos-y-mentales-o-emocional",
+    "title": "Problemas médicos y mentales o emocionales",
+    "level": 2,
+    "kind": "section",
+    "hint": "Atribuye la información a quien la aportó. Conserva por separado las dos dimensiones y los límites de verificación.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "uso-de-sustancias",
+    "title": "Uso de sustancias",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra lo que consta en las fuentes de la evaluación y su alcance.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "problemas-legales",
+    "title": "Problemas legales",
+    "level": 2,
+    "kind": "section",
+    "hint": "Identifica procesos o medidas relacionados, indicando tipo, estado y fuente. Registra la ausencia solo si fue confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "planes-y-o-proyectos-de-vida",
+    "title": "Planes y/o proyectos de vida",
+    "level": 2,
+    "kind": "section",
+    "hint": "Recoge lo que la persona evaluada expresó según su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conducta-referida-y-entrevista",
+    "title": "Conducta referida y entrevista",
+    "level": 2,
+    "kind": "section",
+    "hint": "Resume lo ya documentado por la evaluación en términos atribuidos.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora las conclusiones firmadas o confirmadas por la persona responsable.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "valoracion-de-factores-de-riesgo-y-de-pr",
+    "title": "Valoración de factores de riesgo y de protección",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "factores-de-riesgo-historicos",
+    "title": "Factores de riesgo históricos",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incorpora únicamente los registros validados del bloque correspondiente de la ficha autorizada. Deja pendientes las marcas ambiguas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Factor según ficha",
+      "Bajo",
+      "Moderado",
+      "Alto",
+      "Ítem crítico"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo-sociales-contextuales",
+    "title": "Factores de riesgo sociales/contextuales",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incorpora únicamente los registros validados del bloque correspondiente de la ficha autorizada. Deja pendientes las marcas ambiguas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Factor según ficha",
+      "Bajo",
+      "Moderado",
+      "Alto",
+      "Ítem crítico"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo-individuales",
+    "title": "Factores de riesgo individuales",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incorpora únicamente los registros validados del bloque correspondiente de la ficha autorizada. Deja pendientes las marcas ambiguas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Factor según ficha",
+      "Bajo",
+      "Moderado",
+      "Alto",
+      "Ítem crítico"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion",
+    "title": "Factores de protección",
+    "level": 2,
+    "kind": "section",
+    "hint": "Conserva los registros de protección validados por la persona evaluadora y señala las marcas ambiguas para revisión.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Factor según ficha",
+      "Ausente",
+      "Presente",
+      "Ítem crítico"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cuadro-de-valoracion-de-factores",
+    "title": "Cuadro de valoración de factores",
+    "level": 2,
+    "kind": "section",
+    "hint": "Incorpora solo valores cotejados con la ficha profesional. Pide aclaración ante discrepancias.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Registro validado",
+      "Bajo",
+      "Moderado",
+      "Alto"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "resumen-de-riesgo-final",
+    "title": "Resumen de riesgo final",
+    "level": 1,
+    "kind": "section",
+    "hint": "Usa la valoración global confirmada por quien aplicó la ficha. Si falta, indica [Pendiente de validación profesional].",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Resumen de riesgo final",
+       "[Completar]"
+      ],
+      [
+       "Valoración",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "resumen_de_riesgo_final",
+       "label": "Resumen de riesgo final"
+      },
+      {
+       "key": "valoracion",
+       "label": "Valoración"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado. Deja fuera las notas de oralización y los resúmenes de preparación presentes en el ejemplo.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Evaluación del riesgo de violencia — SAVRY N.º [número de informe]",
+  "name": "Infracción · Evaluación con SAVRY"
+ },
+ {
+  "id": "violencia-familiar-exhorto",
+  "version": "1.0",
+  "number": 13,
+  "aliases": [
+   "violencia",
+   "violencia familiar",
+   "exhorto violencia",
+   "medidas de protección"
+  ],
+  "sections": [
+   {
+    "id": "encabezado",
+    "title": "Encabezado",
+    "level": 0,
+    "kind": "block",
+    "hint": "Completa A, De, Asunto y Ref. con los datos confirmados de la diligencia.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "A",
+       "[Completar]"
+      ],
+      [
+       "De",
+       "[Completar]"
+      ],
+      [
+       "Asunto",
+       "[Completar]"
+      ],
+      [
+       "Ref.",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "a",
+       "label": "A"
+      },
+      {
+       "key": "de",
+       "label": "De"
+      },
+      {
+       "key": "asunto",
+       "label": "Asunto"
+      },
+      {
+       "key": "ref",
+       "label": "Ref."
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "I. Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Identifica el exhorto, órgano remitente, diligencia solicitada y actuación realizada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "datos-de-identificacion",
+    "title": "II. Datos de identificación",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "adolescente",
+    "title": "Adolescente",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombre",
+       "[Completar]",
+       "Fecha de nacimiento",
+       "[Completar]"
+      ],
+      [
+       "Edad",
+       "[Completar]",
+       "Lugar de nacimiento",
+       "[Completar]"
+      ],
+      [
+       "Documento de identidad",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Ocupación actual",
+       "[Completar]",
+       "Domicilio actual",
+       "[Completar]"
+      ],
+      [
+       "Fecha de visita",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombre",
+       "label": "Nombre"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion_actual",
+       "label": "Ocupación actual"
+      },
+      {
+       "key": "domicilio_actual",
+       "label": "Domicilio actual"
+      },
+      {
+       "key": "fecha_de_visita",
+       "label": "Fecha de visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "persona-cuidadora-actual",
+    "title": "Persona cuidadora actual",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombre",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Grado de instrucción",
+       "[Completar]",
+       "Domicilio",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Celular",
+       "[Completar]"
+      ],
+      [
+       "Religión",
+       "[Completar]",
+       "Fecha de entrevista y visita",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombre",
+       "label": "Nombre"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "celular",
+       "label": "Celular"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "fecha_de_entrevista_y_visita",
+       "label": "Fecha de entrevista y visita"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "III. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-social-actual-de-la-persona-ad",
+    "title": "IV. Situación social actual de la persona adolescente",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe convivencia, cuidador, seguridad, salud, educación y los hechos pertinentes. Indica fuente, fecha y alcance.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-riesgo",
+    "title": "Factores de riesgo",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra los factores identificados por la profesional y el hecho o fuente que sustenta cada uno.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion",
+    "title": "Factores de protección",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra recursos y factores de protección constatados o referidos, con su fuente y estado actual.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "apreciacion-social",
+    "title": "Apreciación social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Integra los hallazgos confirmados y la apreciación aportada en el alcance del exhorto.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Resume la situación actual y los hallazgos sociales sustentados, indicando limitaciones relevantes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos",
+    "title": "Anexos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe social N.º [número de informe]",
+  "name": "Violencia familiar · Informe por exhorto"
+ },
+ {
+  "id": "tutelar-informe-tecnico",
+  "version": "1.0",
+  "number": 14,
+  "aliases": [
+   "tutelar",
+   "tutela",
+   "informe técnico"
+  ],
+  "sections": [
+   {
+    "id": "encabezado",
+    "title": "Encabezado",
+    "level": 0,
+    "kind": "block",
+    "hint": "Completa A, De, Asunto, Fecha y Ref. con los datos del encargo y los emisores confirmados. Indica la denominación social o multidisciplinaria confirmada y los emisores efectivos.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "A",
+       "[Completar]"
+      ],
+      [
+       "De",
+       "[Completar]"
+      ],
+      [
+       "Asunto",
+       "[Completar]"
+      ],
+      [
+       "Fecha",
+       "[Completar]"
+      ],
+      [
+       "Ref.",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "a",
+       "label": "A"
+      },
+      {
+       "key": "de",
+       "label": "De"
+      },
+      {
+       "key": "asunto",
+       "label": "Asunto"
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha"
+      },
+      {
+       "key": "ref",
+       "label": "Ref."
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "datos-generales",
+    "title": "Datos generales",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "consentimiento-informado",
+    "title": "Consentimiento informado",
+    "level": 2,
+    "kind": "section",
+    "hint": "Registra el estado confirmado del consentimiento, persona y actuación a la que corresponde.",
+    "table": {
+     "kind": "ficha",
+     "columns": 2,
+     "rows": [
+      [
+       "Estado confirmado",
+       "[Completar]"
+      ],
+      [
+       "Persona y actuación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "estado_confirmado",
+       "label": "Estado confirmado"
+      },
+      {
+       "key": "persona_y_actuacion",
+       "label": "Persona y actuación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "datos-de-la-persona-cuidadora-a-cargo",
+    "title": "Datos de la persona cuidadora a cargo",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Apellidos y nombres",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Fecha de nacimiento",
+       "[Completar]"
+      ],
+      [
+       "Sexo",
+       "[Completar]",
+       "Estado civil",
+       "[Completar]"
+      ],
+      [
+       "Grado de instrucción",
+       "[Completar]",
+       "Ocupación",
+       "[Completar]"
+      ],
+      [
+       "Número de hijos",
+       "[Completar]",
+       "Documento de identidad",
+       "[Completar]"
+      ],
+      [
+       "Expediente",
+       "[Completar]",
+       "Materia",
+       "[Completar]"
+      ],
+      [
+       "Lugar de evaluación",
+       "[Completar]",
+       "Domicilio",
+       "[Completar]"
+      ],
+      [
+       "Religión",
+       "[Completar]",
+       "Nacionalidad",
+       "[Completar]"
+      ],
+      [
+       "Dominancia",
+       "[Completar]",
+       "Vive con",
+       "[Completar]"
+      ],
+      [
+       "Referente",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Fecha de evaluación",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "apellidos_y_nombres",
+       "label": "Apellidos y nombres"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "sexo",
+       "label": "Sexo"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "numero_de_hijos",
+       "label": "Número de hijos"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "expediente",
+       "label": "Expediente"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "lugar_de_evaluacion",
+       "label": "Lugar de evaluación"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "religion",
+       "label": "Religión"
+      },
+      {
+       "key": "nacionalidad",
+       "label": "Nacionalidad"
+      },
+      {
+       "key": "dominancia",
+       "label": "Dominancia"
+      },
+      {
+       "key": "vive_con",
+       "label": "Vive con"
+      },
+      {
+       "key": "referente",
+       "label": "Referente"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "fecha_de_evaluacion",
+       "label": "Fecha de evaluación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "datos-del-menor",
+    "title": "Datos del menor",
+    "level": 2,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "Edad",
+       "[Completar]"
+      ],
+      [
+       "Lugar de nacimiento",
+       "[Completar]",
+       "Fecha de nacimiento",
+       "[Completar]"
+      ],
+      [
+       "Grado de instrucción",
+       "[Completar]",
+       "Institución educativa",
+       "[Completar]"
+      ],
+      [
+       "Documento de identidad",
+       "[Completar]",
+       "Domicilio",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "institucion_educativa",
+       "label": "Institución educativa"
+      },
+      {
+       "key": "documento_de_identidad",
+       "label": "Documento de identidad"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-intervencion",
+    "title": "Motivo de intervención",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe el encargo, las fechas y su alcance.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares",
+    "title": "Antecedentes sociofamiliares",
+    "level": 1,
+    "kind": "section",
+    "hint": "",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": true
+   },
+   {
+    "id": "historia-de-vida-familiar-y-convivencia",
+    "title": "Historia de vida familiar y convivencia",
+    "level": 2,
+    "kind": "section",
+    "hint": "Relata cronológicamente los antecedentes de cuidado, convivencia y cambios pertinentes. Identifica sus fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "entrevista-a-la-persona-cuidadora",
+    "title": "Entrevista a la persona cuidadora",
+    "level": 2,
+    "kind": "section",
+    "hint": "Presenta las respuestas o el relato de la persona entrevistada con atribución. Conserva como literal solo una cita confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-familiar",
+    "title": "Composición familiar",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa una fila por integrante del hogar identificado y conserva el orden de las columnas.",
+    "table": {
+     "kind": "grid",
+     "columns": [
+      "Nombres y apellidos",
+      "Parentesco",
+      "Edad",
+      "Instrucción",
+      "Ocupación"
+     ],
+     "blankRows": 1
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "entrevista-con-el-menor",
+    "title": "Entrevista con el menor",
+    "level": 1,
+    "kind": "section",
+    "hint": "Presenta las respuestas o el relato de la persona entrevistada con atribución. Conserva como literal solo una cita confirmada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "Situación socioeconómica",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-salud",
+    "title": "Situación de salud",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incluye lo observado, lo referido y lo documentado que resulte pertinente, con su fuente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-de-educacion",
+    "title": "Situación de educación",
+    "level": 1,
+    "kind": "section",
+    "hint": "Recoge nivel, institución, asistencia o situación escolar que consten y sean pertinentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones-de-trabajo-social",
+    "title": "Conclusiones de trabajo social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las conclusiones sociales confirmadas.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "sugerencias-y-recomendaciones-de-trabajo",
+    "title": "Sugerencias y recomendaciones de trabajo social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "evaluacion-medica",
+    "title": "Evaluación médica",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora la evaluación médica entregada y confirmada por su responsable. Si se espera y falta, indícalo en el borrador.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones-del-equipo-multidisciplinar",
+    "title": "Conclusiones del equipo multidisciplinario",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incluye este apartado si hubo síntesis o recomendaciones confirmadas por el equipo, con su autoría.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "sugerencias-y-recomendaciones-del-equipo",
+    "title": "Sugerencias y recomendaciones del equipo multidisciplinario",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incluye este apartado si hubo síntesis o recomendaciones confirmadas por el equipo, con su autoría.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos-fotograficos",
+    "title": "Anexos fotográficos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe técnico N.º [número de informe]",
+  "name": "Tutelar · Informe técnico"
+ },
+ {
+  "id": "apoyos-salvaguardias",
+  "version": "1.0",
+  "number": 15,
+  "aliases": [
+   "apoyos",
+   "salvaguardias",
+   "capacidad jurídica",
+   "discapacidad"
+  ],
+  "sections": [
+   {
+    "id": "encabezado-y-referencia",
+    "title": "Encabezado y referencia",
+    "level": 0,
+    "kind": "block",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "N.º de expediente",
+       "[Completar]",
+       "Juzgado",
+       "[Completar]"
+      ],
+      [
+       "Juez o jueza",
+       "[Completar]",
+       "Materia",
+       "[Completar]"
+      ],
+      [
+       "Profesional de trabajo social",
+       "[Completar]",
+       "Fecha de evaluación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "numero_de_expediente",
+       "label": "N.º de expediente"
+      },
+      {
+       "key": "juzgado",
+       "label": "Juzgado"
+      },
+      {
+       "key": "juez_o_jueza",
+       "label": "Juez o jueza"
+      },
+      {
+       "key": "materia",
+       "label": "Materia"
+      },
+      {
+       "key": "profesional_de_trabajo_social",
+       "label": "Profesional de trabajo social"
+      },
+      {
+       "key": "fecha_de_evaluacion",
+       "label": "Fecha de evaluación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "motivo-de-evaluacion",
+    "title": "I. Motivo de evaluación",
+    "level": 1,
+    "kind": "section",
+    "hint": "Explica la evaluación solicitada y los actos que motivan la intervención.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "datos-personales-de-la-persona-evaluada",
+    "title": "II. Datos personales de la persona evaluada",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "DNI",
+       "[Completar]"
+      ],
+      [
+       "Edad",
+       "[Completar]",
+       "Hijos",
+       "[Completar]"
+      ],
+      [
+       "Dominancia",
+       "[Completar]",
+       "Ocupación actual",
+       "[Completar]"
+      ],
+      [
+       "Ocupación anterior referida",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Estado civil",
+       "[Completar]",
+       "Lugar de nacimiento",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Sexo",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Informantes",
+       "[Completar]"
+      ],
+      [
+       "Teléfono",
+       "[Completar]",
+       "Lugar de evaluación",
+       "[Completar]"
+      ],
+      [
+       "Fecha de evaluación",
+       "[Completar]",
+       "",
+       ""
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "dni",
+       "label": "DNI"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "hijos",
+       "label": "Hijos"
+      },
+      {
+       "key": "dominancia",
+       "label": "Dominancia"
+      },
+      {
+       "key": "ocupacion_actual",
+       "label": "Ocupación actual"
+      },
+      {
+       "key": "ocupacion_anterior_referida",
+       "label": "Ocupación anterior referida"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "sexo",
+       "label": "Sexo"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "informantes",
+       "label": "Informantes"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "lugar_de_evaluacion",
+       "label": "Lugar de evaluación"
+      },
+      {
+       "key": "fecha_de_evaluacion",
+       "label": "Fecha de evaluación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "datos-personales-de-la-persona-demandant",
+    "title": "III. Datos personales de la persona demandante",
+    "level": 1,
+    "kind": "section",
+    "hint": "Completa la ficha con los datos verificados, pertinentes y autorizados para el informe.",
+    "table": {
+     "kind": "ficha",
+     "columns": 4,
+     "rows": [
+      [
+       "Nombres y apellidos",
+       "[Completar]",
+       "DNI",
+       "[Completar]"
+      ],
+      [
+       "Edad",
+       "[Completar]",
+       "Dominancia",
+       "[Completar]"
+      ],
+      [
+       "Ocupación",
+       "[Completar]",
+       "Grado de instrucción",
+       "[Completar]"
+      ],
+      [
+       "Estado civil",
+       "[Completar]",
+       "Lugar de nacimiento",
+       "[Completar]"
+      ],
+      [
+       "Fecha de nacimiento",
+       "[Completar]",
+       "Sexo",
+       "[Completar]"
+      ],
+      [
+       "Hijos",
+       "[Completar]",
+       "Vive con",
+       "[Completar]"
+      ],
+      [
+       "Domicilio",
+       "[Completar]",
+       "Teléfono",
+       "[Completar]"
+      ],
+      [
+       "Lugar de evaluación",
+       "[Completar]",
+       "Fecha de evaluación",
+       "[Completar]"
+      ]
+     ],
+     "fields": [
+      {
+       "key": "nombres_y_apellidos",
+       "label": "Nombres y apellidos"
+      },
+      {
+       "key": "dni",
+       "label": "DNI"
+      },
+      {
+       "key": "edad",
+       "label": "Edad"
+      },
+      {
+       "key": "dominancia",
+       "label": "Dominancia"
+      },
+      {
+       "key": "ocupacion",
+       "label": "Ocupación"
+      },
+      {
+       "key": "grado_de_instruccion",
+       "label": "Grado de instrucción"
+      },
+      {
+       "key": "estado_civil",
+       "label": "Estado civil"
+      },
+      {
+       "key": "lugar_de_nacimiento",
+       "label": "Lugar de nacimiento"
+      },
+      {
+       "key": "fecha_de_nacimiento",
+       "label": "Fecha de nacimiento"
+      },
+      {
+       "key": "sexo",
+       "label": "Sexo"
+      },
+      {
+       "key": "hijos",
+       "label": "Hijos"
+      },
+      {
+       "key": "vive_con",
+       "label": "Vive con"
+      },
+      {
+       "key": "domicilio",
+       "label": "Domicilio"
+      },
+      {
+       "key": "telefono",
+       "label": "Teléfono"
+      },
+      {
+       "key": "lugar_de_evaluacion",
+       "label": "Lugar de evaluación"
+      },
+      {
+       "key": "fecha_de_evaluacion",
+       "label": "Fecha de evaluación"
+      }
+     ]
+    },
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "tecnicas-e-instrumentos-utilizados",
+    "title": "IV. Técnicas e instrumentos utilizados",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera técnicas e instrumentos efectivamente utilizados, con fecha, participantes y fuentes cuando consten.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "antecedentes-sociofamiliares-relevantes",
+    "title": "V. Antecedentes sociofamiliares relevantes",
+    "level": 1,
+    "kind": "section",
+    "hint": "Recoge antecedentes de salud, cuidado o situación familiar pertinentes, atribuidos a la fuente correspondiente.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "historia-sociofamiliar",
+    "title": "VI. Historia sociofamiliar",
+    "level": 1,
+    "kind": "section",
+    "hint": "Relata cronológicamente los antecedentes de cuidado, convivencia y cambios pertinentes. Identifica sus fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "composicion-y-dinamica-familiar-actual",
+    "title": "VII. Composición y dinámica familiar actual",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe integrantes, convivencia y responsabilidades de cuidado actuales.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "red-de-apoyo-familiar",
+    "title": "VIII. Red de apoyo familiar",
+    "level": 1,
+    "kind": "section",
+    "hint": "Identifica a quien brinda apoyo, qué hace, con qué frecuencia y qué pudo confirmarse.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-socioeconomica",
+    "title": "IX. Situación socioeconómica",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe ocupación, ingresos, gastos y aportes pertinentes. Distingue montos, periodos y fuentes.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "condiciones-de-vivienda-y-entorno",
+    "title": "X. Condiciones de vivienda y entorno",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe hogar, características de la vivienda, servicios y condiciones pertinentes. Distingue observación y declaración.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "situacion-actual-de-la-persona-evaluada",
+    "title": "XI. Situación actual de la persona evaluada",
+    "level": 1,
+    "kind": "section",
+    "hint": "Describe autonomía, barreras, comunicación, apoyos y preferencias expresadas. Atribuye las versiones de terceros.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "actos-juridicos-para-los-cuales-se-solic",
+    "title": "XII. Actos jurídicos para los cuales se solicita apoyo",
+    "level": 1,
+    "kind": "section",
+    "hint": "Enumera los actos concretos y para cada uno identifica quién lo solicita y qué lo respalda.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "analisis-social-de-la-necesidad-de-apoyo",
+    "title": "XIII. Análisis social de la necesidad de apoyos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Relaciona cada acto con las necesidades y apoyos observados o referidos, según el análisis aportado por la profesional.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "analisis-social-de-la-necesidad-de-salva",
+    "title": "XIV. Análisis social de la necesidad de salvaguardias",
+    "level": 1,
+    "kind": "section",
+    "hint": "Expón el aspecto que requiere salvaguardia, su vínculo con el acto y la medida propuesta por la profesional.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-proteccion",
+    "title": "XV. Factores de protección",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra recursos y factores de protección constatados o referidos, con su fuente y estado actual.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "factores-de-vulnerabilidad-o-riesgo-soci",
+    "title": "XVI. Factores de vulnerabilidad o riesgo social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Registra los factores identificados por la profesional y el hecho o fuente que sustenta cada uno.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "apreciacion-social",
+    "title": "XVII. Apreciación social",
+    "level": 1,
+    "kind": "section",
+    "hint": "Integra situación, preferencias, capacidades, red y limitaciones con la apreciación profesional aportada.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "conclusiones",
+    "title": "XVIII. Conclusiones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Resume la apreciación confirmada sobre necesidades y apoyos en relación con cada acto.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "recomendaciones",
+    "title": "XIX. Recomendaciones",
+    "level": 1,
+    "kind": "section",
+    "hint": "Redacta las recomendaciones confirmadas por la profesional, con destinatario o plazo si fueron aportados.",
+    "table": null,
+    "fields": [],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "cierre-institucional",
+    "title": "Cierre institucional",
+    "level": 0,
+    "kind": "block",
+    "hint": "Coloca la fórmula institucional de cierre y espacio para nombre, cargo y firma de cada firmante confirmado.",
+    "table": null,
+    "fields": [
+     "[Cierre]   [Nombre y cargo]   [Firma]"
+    ],
+    "attach": false,
+    "container": false
+   },
+   {
+    "id": "anexos-fotograficos",
+    "title": "Anexos fotográficos",
+    "level": 1,
+    "kind": "section",
+    "hint": "Incorpora solo archivos adjuntados. Usa leyenda, fecha y referencia de la diligencia cuando consten.",
+    "table": null,
+    "fields": [
+     "Anexo [n.º]. [Leyenda y referencia]\n[Insertar archivo adjunto]"
+    ],
+    "attach": true,
+    "container": false
+   }
+  ],
+  "notes": [
+   "Uso de la guía. Conserva los encabezados, el orden y las fichas. Sustituye cada indicación por contenido verificado del caso. Omite esta nota, el subtítulo de selección y las indicaciones del Word final. Los rótulos «Bloque del formato» identifican contenido que se integra sin ese rótulo.",
+   "Distingue observación, relato y respaldo documental. Usa [Por confirmar] ante un dato esencial ausente. Atribuye aportes y firmas según su autoría verificada, tanto en intervención individual como acompañada."
+  ],
+  "title": "Informe sociofamiliar N.º [número de informe]",
+  "name": "Apoyos y salvaguardias · Informe sociofamiliar"
+ }
+]
