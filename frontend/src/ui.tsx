@@ -9,6 +9,8 @@ function Pop({ label, text, empty, icon, disabled, hide, children }: { label: st
   useEffect(() => {
     if (!open) return;
     (box.current?.querySelector<HTMLElement>('.ui-pop [aria-selected=true], .ui-pop [aria-pressed=true]') ?? box.current?.querySelector<HTMLElement>('.ui-pop button'))?.focus();
+    const pop = box.current?.querySelector<HTMLElement>('.ui-pop');
+    if (pop && pop.getBoundingClientRect().bottom > window.innerHeight) pop.classList.add('up');
     const out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener('pointerdown', out); return () => document.removeEventListener('pointerdown', out);
   }, [open]);

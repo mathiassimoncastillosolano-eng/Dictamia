@@ -4,6 +4,7 @@ import { ApiError, api, type ServerReport } from './api';
 import { Dictate } from './Dictate';
 import { Login } from './Login';
 import { loadStore, newReport, normalize, saveStore } from './model';
+import { Boot, Loader } from './Boot';
 import { NewReport, type NewData } from './NewReport';
 import { Questions } from './Questions';
 import { Review } from './Review';
@@ -24,6 +25,7 @@ export default function App() {
   const [templates, setTemplates] = useState<TemplateInfo[]>([]);
   const [cache, setCache] = useState<Record<string, Template>>({});
   const [screen, setScreen] = useState<Screen>('home');
+  const [booted, setBooted] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [curId, setCurId] = useState('');
   const [note, setNote] = useState('');
@@ -75,10 +77,10 @@ export default function App() {
     try { setTemplates(await api.templates()); } catch (e) { setNote(e instanceof Error ? e.message : 'No se pudo cargar el catálogo.'); }
   }, []);
 
-  useEffect(() => { api.me().then(m => enter(m.email, m.demo, m.open)).catch(async e => {
+  useEffect(() => { if (!booted) return; api.me().then(m => enter(m.email, m.demo, m.open)).catch(async e => {
     if (e?.status === 401) return;
     await enter('local', false, true); setNote('No hay conexión con el servidor. Puedes llenar el formulario, pero para transcribir y generar debes iniciar el backend.');
-  }).finally(() => setReady(true)); }, [enter]);
+  }).finally(() => setReady(true)); }, [enter, booted]);
   useEffect(() => () => sync.current?.dispose(), []);
   useEffect(() => {
     const h = (e: BeforeUnloadEvent) => { if (storeRef.current.reports.length) e.preventDefault(); };
@@ -131,6 +133,8 @@ export default function App() {
 
   const tpl = cur ? cache[cur.templateId] : undefined;
   const view = !user ? 'login' : screen + curId;
+  if (!booted || !ready) return <Boot onDone={() => setBooted(true)} />;
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="app">
@@ -140,8 +144,8 @@ export default function App() {
           <button onClick={() => { setCurId(''); setFormKey(k => k + 1); setScreen('home'); }}>Nuevo informe</button>
           <h3>Historial</h3>
           {store.reports.map(r => <button key={r.id} className="hist" aria-current={r.id === curId ? 'page' : undefined} onClick={() => open(r)}>{store.cases.find(c => c.id === r.caseId)?.expediente ?? 'Informe'}</button>)}
-          {!user.open && <button onClick={logout}>Cerrar sesión</button>}
         </nav>}
+        {user && !user.open && <button className="logout" onClick={logout}>Cerrar sesión</button>}
         <main className="main">
           {user?.demo && <p role="note" className="opt on">Modo demostración: los textos no son reales y no se usa OpenAI.</p>}
           {conflict && <div role="alert" className="drop !items-stretch"><b>Este informe cambió en otro lugar (otro equipo o pestaña).</b>
@@ -151,7 +155,7 @@ export default function App() {
               {!ready ? <p role="status">Cargando…</p>
                 : !user ? <Login onLogin={enter} />
                 : screen === 'home' || screen === 'new' ? <NewReport key={formKey} cases={store.cases} templates={templates} onBack={() => setScreen('home')} onDone={d => { void create(d); }} />
-                : !cur || !tpl ? <p role="status">Cargando informe…</p>
+                : !cur || !tpl ? <Loader title="Preparando tu informe" />
                 : screen === 'dictate' ? <Dictate report={cur} template={tpl} onChange={setReport} onExit={() => setScreen('home')} onNext={() => setScreen('questions')} />
                 : screen === 'questions' ? <Questions report={cur} template={tpl} caseData={store.cases.find((c: Case) => c.id === cur.caseId)} onChange={setReport} onGenerated={r => { setReport(r); setScreen('review'); }} onBack={() => { setReport({ ...cur, status: 'dictado' }); setScreen('dictate'); }} />
                 : <Review report={cur} template={tpl} caseData={store.cases.find((c: Case) => c.id === cur.caseId)} onChange={setReport} onBack={() => setScreen('home')} onDelete={() => void remove()} ensureSaved={() => sync.current!.flush(cur.id)} />}

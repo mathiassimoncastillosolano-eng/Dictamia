@@ -27,6 +27,8 @@ export function NewReport({ templates, onDone, onBack }: { cases: Case[]; templa
   const [meRole, setMeRole] = useState('');
   const [meSigns, setMeSigns] = useState(false);
   const [team, setTeam] = useState<Member[]>([]);
+  const [who, setWho] = useState(0);
+  const [page, setPage] = useState(0);
   const [people, setPeople] = useState([{ name: '', role: '' }]);
 
   const exhorto = tpl.includes('exhorto');
@@ -61,10 +63,10 @@ export function NewReport({ templates, onDone, onBack }: { cases: Case[]; templa
   };
 
   return (
-    <div className="flow !max-w-3xl">
+    <div className="flow wiz">
       <h1 className="text-5xl">Nuevo informe</h1>
       <ol className="steps">{STEPS.map((s, i) => <li key={s} className={step >= i ? 'on' : ''} aria-current={step === i ? 'step' : undefined}>{s}</li>)}</ol>
-      <div className="drop !items-stretch !text-left flex flex-col gap-3">
+      <div className={`drop wiz-grid !text-left ${step === 1 ? 'three' : ''}`}>
         {step === 0 && <>
           <Select label="Tipo de informe" value={type} onChange={x => { setType(x); setTpl(''); }} options={[...new Set(templates.map(t => split(t.name)[0]))].map(x => ({ value: x, label: x }))} />
           <Select label="Subtipo de informe" value={tpl} disabled={!type} onChange={setTpl} options={templates.filter(t => split(t.name)[0] === type).map(t => ({ value: t.id, label: split(t.name)[1] }))} />
@@ -78,7 +80,7 @@ export function NewReport({ templates, onDone, onBack }: { cases: Case[]; templa
           {input('autoridad', 'Juzgado o autoridad')}
           {exhorto && <>{input('origen', 'Autoridad de origen')}{input('exhorto', 'Referencia del exhorto')}</>}
           {memo && input('ref', 'Referencia (opcional)')}
-          <F label="Motivo de intervención"><textarea rows={3} maxLength={1000} value={v.motivo ?? ''} onChange={e => setV({ ...v, motivo: e.target.value })} /></F>
+          <div className="wide"><F label="Motivo de intervención"><textarea rows={3} maxLength={1000} value={v.motivo ?? ''} onChange={e => setV({ ...v, motivo: e.target.value })} /></F></div>
         </>}
         {step === 2 && <>
           <Select label="Modalidad de trabajo" value={mode} onChange={x => { setMode(x as Mode); if (x === 'acompanada' && !team.length) resize(2); }} options={[{ value: 'sola', label: 'Individual' }, { value: 'acompanada', label: 'Acompañado' }]} />
@@ -87,7 +89,8 @@ export function NewReport({ templates, onDone, onBack }: { cases: Case[]; templa
           <F label="Tu disciplina"><input className="field" value={me.discipline} onChange={e => setMe({ ...me, discipline: e.target.value })} /></F>
           <F label="Tu función"><input className="field" value={meRole} onChange={e => setMeRole(e.target.value)} /></F>
           <label><input type="checkbox" checked={meSigns} onChange={e => setMeSigns(e.target.checked)} /> Confirmo que firmo el informe</label>
-          {mode === 'acompanada' && team.map((m, i) => <fieldset key={m.id} className="flex flex-col gap-2 border border-white/20 rounded-2xl p-3">
+          {mode === 'acompanada' && <div className="chips">{team.map((m, i) => <button key={m.id} aria-pressed={i === Math.min(who, team.length - 1)} onClick={() => setWho(i)}>Profesional {i + 2}{m.name && m.discipline && m.role ? ' ✓' : ''}</button>)}</div>}
+          {mode === 'acompanada' && team.map((m, i) => i === Math.min(who, team.length - 1) && <fieldset key={m.id} className="grid gap-2 sm:grid-cols-3 border border-white/20 rounded-2xl p-3">
             <legend>Profesional {i + 2}</legend>
             {(['name', 'discipline', 'role'] as const).map((k, n) => { const label = ['Nombre', 'Disciplina', 'Función'][n]; return <input key={k} className="field" aria-label={`${label} del profesional ${i + 2}`} placeholder={label} value={m[k]} onChange={e => patch(i, { [k]: e.target.value })} />; })}
             <label><input type="checkbox" checked={m.signs} onChange={e => patch(i, { signs: e.target.checked })} /> Firma confirmada</label>
@@ -95,12 +98,13 @@ export function NewReport({ templates, onDone, onBack }: { cases: Case[]; templa
           <p>Firmantes confirmados: {signers || 'ninguno todavía'}</p>
         </>}
         {step === 3 && <>
-          {people.map((p, i) => <div key={i} className="flex flex-wrap gap-2">
+          {people.map((p, i) => Math.floor(i / 3) === page && <div key={i} className="flex flex-wrap gap-2">
             <input className="field grow" aria-label={`Nombre de la persona evaluada ${i + 1}`} placeholder="Nombre" value={p.name} onChange={e => setPeople(people.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} />
             <div className="grow"><Select hide label={`Rol de la persona evaluada ${i + 1}`} empty="Rol" value={p.role} options={[...rolesFor(tpl), 'Otra persona informante'].map(r => ({ value: r, label: r }))} onChange={r => setPeople(people.map((x, j) => j === i ? { ...x, role: r } : x))} /></div>
-            {people.length > 1 && <button onClick={() => setPeople(people.filter((_, j) => j !== i))}>Quitar</button>}
+            {people.length > 1 && <button onClick={() => { setPeople(people.filter((_, j) => j !== i)); setPage(Math.floor(Math.max(0, people.length - 2) / 3)); }}>Quitar</button>}
           </div>)}
-          <button disabled={people.length >= 20} onClick={() => setPeople([...people, { name: '', role: '' }])}>Agregar persona</button>
+          <button disabled={people.length >= 20} onClick={() => { setPeople([...people, { name: '', role: '' }]); setPage(Math.floor(people.length / 3)); }}>Agregar persona</button>
+          {people.length > 3 && <div className="chips wide">{Array.from({ length: Math.ceil(people.length / 3) }, (_, i) => <button key={i} aria-pressed={i === page} onClick={() => setPage(i)}>Página {i + 1}</button>)}</div>}
         </>}
       </div>
       <div className="flex gap-3 flex-wrap">
