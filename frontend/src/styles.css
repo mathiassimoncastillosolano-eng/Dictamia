@@ -184,3 +184,32 @@ select.field{appearance:auto}
 @media (min-width:821px){.app:not(.boot){height:100dvh;min-height:0;flex-wrap:nowrap}.side{flex:0 0 250px;overflow:auto}.main{flex:1;overflow:auto;justify-content:safe center;padding-top:56px}}
 @media (max-width:640px){.wiz .wiz-grid{grid-template-columns:1fr}}
 @media (min-width:821px){.main{padding-top:14px;padding-bottom:10px;gap:6px}.main .flow{gap:10px}.main .drop{padding:16px 24px}}
+
+/* Acceso, barra lateral, asistente y dictado */
+.login{width:min(380px,100%);margin:auto;display:flex;flex-direction:column;gap:8px;padding:32px 30px;border-radius:28px;border:1px solid #e3cf9f55;background:#0b1e38cc;backdrop-filter:blur(22px);box-shadow:0 30px 80px #0009,inset 0 2px 0 #e3cf9f66}
+.login svg{align-self:center;filter:drop-shadow(0 0 18px #e3cf9f66)}
+.login h1{font-size:36px!important;text-align:center}
+.login>p{margin:0;text-align:center;min-height:20px;opacity:.8;font-size:14px}
+.login label{font-weight:700;font-size:14px;color:#e8d9b5}
+.login .field{min-height:46px}
+.login .pri{justify-content:center}
+.side .hist-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}
+.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid #e8d9b540;display:flex;flex-direction:column}
+.side-foot button{justify-content:center}
+.person{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.app .wiz-grid>button.add{justify-self:start;min-height:42px}
+.app .main .wiz{max-width:880px;gap:24px}
+.wiz .steps{margin:0 0 6px}
+.guide{display:flex;flex-direction:column;width:340px;flex:none;max-height:calc(100dvh - 60px);padding:18px;border-radius:26px;border:1px solid #e3cf9f55;background:#0b1e38ee;text-align:left}
+.guide header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.app .guide header button{min-height:36px;padding:0 12px}
+.guide ol{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e3cf9f66 transparent;margin:8px 0 0;font-size:14px}
+.dict{display:flex;gap:20px;width:100%;max-width:1200px;justify-content:center;align-items:flex-start}
+.dict>.flow{flex:1;min-width:0}
+.dict .drop{max-height:calc(100dvh - 250px);overflow:auto;justify-content:safe center}
+.app .dict button.mic{width:104px;height:104px;margin:12px}
+@media (min-width:821px){.app .main{justify-content:flex-start;padding-top:clamp(20px,6vh,64px)}.app .side{overflow:hidden}}
+@media (max-width:820px){.guide{position:fixed;left:10px;right:10px;bottom:10px;width:auto;max-height:48dvh;z-index:50}.dict.with-guide{padding-bottom:50dvh}.person{grid-template-columns:1fr}}
+.guide{max-height:calc(100dvh - 170px)}.guide ol{padding-left:26px}@media (max-width:820px){.guide{max-height:48dvh}}
+@media (min-width:821px){.app .main:has(.dict){padding-top:10px;gap:4px}.main .dict h1{font-size:40px}.main .dict>.flow{gap:6px}.dict .drop{max-height:calc(100dvh - 300px);min-height:0;padding:10px 20px}.app .dict button.mic{width:92px;height:92px;margin:10px}}
+.app .main:has(.login){justify-content:center;padding-top:20px}

@@ -98,12 +98,12 @@ export function NewReport({ templates, onDone, onBack }: { cases: Case[]; templa
           <p>Firmantes confirmados: {signers || 'ninguno todavía'}</p>
         </>}
         {step === 3 && <>
-          {people.map((p, i) => Math.floor(i / 3) === page && <div key={i} className="flex flex-wrap gap-2">
+          {people.map((p, i) => Math.floor(i / 3) === page && <div key={i} className="person">
             <input className="field grow" aria-label={`Nombre de la persona evaluada ${i + 1}`} placeholder="Nombre" value={p.name} onChange={e => setPeople(people.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} />
             <div className="grow"><Select hide label={`Rol de la persona evaluada ${i + 1}`} empty="Rol" value={p.role} options={[...rolesFor(tpl), 'Otra persona informante'].map(r => ({ value: r, label: r }))} onChange={r => setPeople(people.map((x, j) => j === i ? { ...x, role: r } : x))} /></div>
             {people.length > 1 && <button onClick={() => { setPeople(people.filter((_, j) => j !== i)); setPage(Math.floor(Math.max(0, people.length - 2) / 3)); }}>Quitar</button>}
           </div>)}
-          <button disabled={people.length >= 20} onClick={() => { setPeople([...people, { name: '', role: '' }]); setPage(Math.floor(people.length / 3)); }}>Agregar persona</button>
+          <button className="add" disabled={people.length >= 20} onClick={() => { setPeople([...people, { name: '', role: '' }]); setPage(Math.floor(people.length / 3)); }}>+ Agregar persona</button>
           {people.length > 3 && <div className="chips wide">{Array.from({ length: Math.ceil(people.length / 3) }, (_, i) => <button key={i} aria-pressed={i === page} onClick={() => setPage(i)}>Página {i + 1}</button>)}</div>}
         </>}
       </div>

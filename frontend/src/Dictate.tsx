@@ -62,7 +62,7 @@ export function Dictate({ report, template, onChange, onNext, onExit }: { report
 
   const sections = template.sections.filter(s => !s.container && !s.attach && s.hint);
   return (
-    <div className="flex flex-wrap gap-6 justify-center w-full">
+    <div className={`dict ${guide ? 'with-guide' : ''}`}>
       <div className="flow">
         <h1 className="text-5xl">Cuenta la visita</h1>
         <p className="opacity-75">{template.name}</p>
@@ -73,7 +73,7 @@ export function Dictate({ report, template, onChange, onNext, onExit }: { report
                 : <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>}
             </button>
             <span className="basis-full" aria-live="polite">{rec.recording ? `Grabando ${rec.seconds}s. Toca para detener.` : 'Toca el micrófono para dictar'}</span>
-            <button aria-expanded={guide} aria-controls="guia" onClick={() => setGuide(!guide)}>Ver guía de dictado</button>
+            <button aria-expanded={guide} aria-controls="guia" onClick={() => setGuide(!guide)}>{guide ? 'Ocultar guía' : 'Ver guía de dictado'}</button>
             <button onClick={() => addFragment('escrito')}>Escribir</button>
             <label className="btn">Subir audio<input type="file" accept="audio/*" onChange={e => { upload(e.target.files?.[0]); e.target.value = ''; }} /></label>
             <a className="btn" href={api.wordUrl(template.id)}>Word base</a>
@@ -99,10 +99,10 @@ export function Dictate({ report, template, onChange, onNext, onExit }: { report
         </div>
         {report.fragments.some(f => f.state === 'error') && <p>Los fragmentos con error no se incluirán hasta que los repitas.</p>}
       </div>
-      {guide && <aside id="guia" className="drop !items-stretch !text-left !max-w-md" aria-label="Guía de dictado">
-        <h2 className="text-2xl">Guía de dictado</h2>
+      {guide && <aside id="guia" className="guide" aria-label="Guía de dictado">
+        <header><h2 className="text-2xl">Guía de dictado</h2><button aria-label="Cerrar guía" onClick={() => setGuide(false)}>✕</button></header>
         <p>Informe: {report.mode === 'sola' ? 'trabajaste sola' : `acompañada de ${report.team.map(m => m.name).filter(Boolean).join(', ') || 'otras profesionales'}`}.</p>
-        <ol className="list-decimal pl-5 flex flex-col gap-2">{sections.map(s => <li key={s.id}><b>{s.title}.</b> {s.hint}</li>)}</ol>
+        <ol tabIndex={0} className="list-decimal pl-5 flex flex-col gap-2">{sections.map(s => <li key={s.id}><b>{s.title}.</b> {s.hint}</li>)}</ol>
       </aside>}
     </div>
   );

@@ -19,8 +19,10 @@ export function Boot({ onDone }: { onDone: () => void }) {
     let alive = true, next: ReturnType<typeof setTimeout>, end: ReturnType<typeof setTimeout>;
     const ping = async () => {
       const ctl = new AbortController();
-      const limit = setTimeout(() => ctl.abort(), 8000);
-      const ok = await fetch(BASE + '/healthz', { signal: ctl.signal }).then(r => r.ok).catch(() => false);
+      const limit = setTimeout(() => ctl.abort(), 60000);
+      // Cualquiera de las dos respuestas demuestra que el servidor está despierto (401 = pide iniciar sesión).
+      const ok = await fetch(BASE + '/healthz', { signal: ctl.signal }).then(r => r.ok).catch(() => false)
+        || await fetch(BASE + '/api/me', { credentials: 'include', signal: ctl.signal }).then(r => r.ok || r.status === 401).catch(() => false);
       clearTimeout(limit);
       if (!alive) return;
       if (ok) { setUp(true); end = setTimeout(onDone, 1100); } else next = setTimeout(ping, 2500);
@@ -36,6 +38,7 @@ export function Boot({ onDone }: { onDone: () => void }) {
       <Loader title="Dictamia" detail={up ? 'Todo listo. Entrando a tu espacio de trabajo.' : stage ? 'El servidor está despertando. Puede tardar alrededor de un minuto.' : 'Iniciando el sistema.'} />
       <div className="bar" role="progressbar" aria-label="Arranque" aria-valuemin={0} aria-valuemax={100} aria-valuenow={up ? 100 : Math.round(Math.min(92, secs * 1.5 + 8))}><span style={{ width: `${up ? 100 : Math.min(92, secs * 1.5 + 8)}%` }} /></div>
       <ol>{['Conectando con el servidor', 'Activando el servicio', 'Sistema listo'].map((s, i) => <li key={s} className={i < stage || up ? 'done' : i === stage ? 'now' : ''}>{s}</li>)}</ol>
+      {!up && secs >= 45 && <p className="hint">Sin respuesta de {BASE || 'este mismo dominio'}. Revisa VITE_API_URL en Vercel y ALLOWED_ORIGINS en Render.</p>}
       {!up && secs >= 20 && <button onClick={onDone}>Continuar sin conexión</button>}
     </div>
   </div>;

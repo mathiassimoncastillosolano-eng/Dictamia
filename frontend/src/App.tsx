@@ -143,9 +143,9 @@ export default function App() {
           <div className="brand"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden><path d="M28 1a27 27 0 1 1 0 54H4a3 3 0 0 1-3-3V28A27 27 0 0 1 28 1z" fill="#f5ecd7"/><path d="M19 15h9a13 13 0 0 1 0 26h-9z" fill="none" stroke="#0b1c33" strokeWidth="4"/><path d="M25 25v6M29 22v12M33 25v6" stroke="#a98a4b" strokeWidth="2"/></svg>Dictamia</div>
           <button onClick={() => { setCurId(''); setFormKey(k => k + 1); setScreen('home'); }}>Nuevo informe</button>
           <h3>Historial</h3>
-          {store.reports.map(r => <button key={r.id} className="hist" aria-current={r.id === curId ? 'page' : undefined} onClick={() => open(r)}>{store.cases.find(c => c.id === r.caseId)?.expediente ?? 'Informe'}</button>)}
+          <div className="hist-list">{store.reports.map(r => <button key={r.id} className="hist" aria-current={r.id === curId ? 'page' : undefined} onClick={() => open(r)}>{store.cases.find(c => c.id === r.caseId)?.expediente ?? 'Informe'}</button>)}</div>
+          {!user.open && <div className="side-foot"><button onClick={logout}>Cerrar sesión</button></div>}
         </nav>}
-        {user && !user.open && <button className="logout" onClick={logout}>Cerrar sesión</button>}
         <main className="main">
           {user?.demo && <p role="note" className="opt on">Modo demostración: los textos no son reales y no se usa OpenAI.</p>}
           {conflict && <div role="alert" className="drop !items-stretch"><b>Este informe cambió en otro lugar (otro equipo o pestaña).</b>
